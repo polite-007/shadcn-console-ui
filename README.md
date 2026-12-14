@@ -1,131 +1,62 @@
-# Shadcn Admin Dashboard
+# Shadcn Console UI
 
-Admin Dashboard UI crafted with Shadcn and Vite. Built with responsiveness and accessibility in mind.
+A modern developer-console styled admin dashboard built with React, Vite, Tailwind CSS v4, TanStack Router, and Shadcn UI.
 
-![alt text](public/images/shadcn-admin.png)
+Based on [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin), restyled with a neutral matte charcoal dark theme, pill-shaped controls, frameless auth screens, unified dashboard panels, and an expanded multi-dimensional theme customizer.
 
-I've been creating dashboard UIs at work and for my personal projects. I always wanted to make a reusable collection of dashboard UI for future projects; and here it is now. While I've created a few custom components, some of the code is directly adapted from ShadcnUI examples.
+## Highlights
 
-> This is not a starter project (template) though. I'll probably make one in the future.
-
-## Features
-
-- Light/dark mode
-- Responsive
-- Accessible
-- With built-in Sidebar component
-- Global search command
-- 10+ pages
-- Extra custom components
-- RTL support
-
-<details>
-<summary>Customized Components (click to expand)</summary>
-
-This project uses Shadcn UI components, but some have been slightly modified for better RTL (Right-to-Left) support and other improvements. These customized components differ from the original Shadcn UI versions.
-
-If you want to update components using the Shadcn CLI (e.g., `npx shadcn@latest add <component>`), it's generally safe for non-customized components. For the listed customized ones, you may need to manually merge changes to preserve the project's modifications and avoid overwriting RTL support or other updates.
-
-> If you don't require RTL support, you can safely update the 'RTL Updated Components' via the Shadcn CLI, as these changes are primarily for RTL compatibility. The 'Modified Components' may have other customizations to consider.
-
-### Modified Components
-
-- scroll-area
-- sonner
-- separator
-
-### RTL Updated Components
-
-- alert-dialog
-- calendar
-- command
-- dialog
-- dropdown-menu
-- select
-- table
-- sheet
-- sidebar
-- switch
-
-**Notes:**
-
-- **Modified Components**: These have general updates, potentially including RTL adjustments.
-- **RTL Updated Components**: These have specific changes for RTL language support (e.g., layout, positioning).
-- For implementation details, check the source files in `src/components/ui/`.
-- All other Shadcn UI components in the project are standard and can be safely updated via the CLI.
-
-</details>
+- **Neutral Charcoal & Crisp Light Themes**: Zero-cast matte dark charcoal palette (`#1c1c1c` canvas, `#252525` cards, subtle `1px` translucent borders) paired with a clean neutral light mode.
+- **Multi-Dimensional Theme Customizer**:
+  - Theme mode (`System`, `Light`, `Dark`)
+  - 10 built-in color presets (`Default`, `Anthropic`, `High Contrast`, `Midnight`, `Rose Garden`, `Lake`, `Sunset`, `Forest`, `Ocean`, `Lavender`)
+  - Body font switching (`Auto / Inter`, `Sans / Manrope`, `Serif / Newsreader`)
+  - Dynamic border radius (`Auto`, `0`, `0.3`, `0.5`, `0.75`, `1.0`) scaling controls across the app
+  - 4 interface density levels (`Compact`, `Default`, `Relaxed`, `Large`)
+  - Sidebar variants (`Inset`, `Floating`, `Sidebar`), layout modes, content width (`Full Width`, `Centered`), and RTL/LTR direction
+- **Console-Grade Pages & Controls**:
+  - Unified Overview usage panel with sparklines, spotlight status panel, and Bar/Area chart switcher
+  - Divided Analytics metric strip and dual-series traffic area chart
+  - Frameless minimalist auth flows (`Sign In`, `Sign Up`, `Forgot Password`, `OTP`)
+  - Data tables with rounded filter bar cards, circular checkboxes, translucent status pills, and circular pagination
+  - App Integrations with Grid/List view toggle
+  - Global `⌘K` command palette, responsive layout, and full accessibility support
 
 ## Tech Stack
 
-**UI:** [ShadcnUI](https://ui.shadcn.com) (TailwindCSS + RadixUI)
-
-**Build Tool:** [Vite](https://vitejs.dev/)
-
-**Routing:** [TanStack Router](https://tanstack.com/router/latest)
-
-**Type Checking:** [TypeScript](https://www.typescriptlang.org/)
-
-**Linting/Formatting:** [ESLint](https://eslint.org/) & [Prettier](https://prettier.io/)
-
-**Icons:** [Lucide Icons](https://lucide.dev/icons/), [Tabler Icons](https://tabler.io/icons) (Brand icons only)
+- **UI**: [Shadcn UI](https://ui.shadcn.com) (Tailwind CSS v4 + Radix UI)
+- **Build Tool**: [Vite](https://vitejs.dev/) + React 19
+- **Routing**: [TanStack Router](https://tanstack.com/router/latest)
+- **Data & Tables**: [TanStack Query](https://tanstack.com/query/latest) & [TanStack Table](https://tanstack.com/table/latest)
+- **Charts**: [Recharts](https://recharts.org/)
+- **Forms & Validation**: React Hook Form + Zod
+- **Testing & Quality**: Vitest Browser Mode (Playwright), ESLint, Prettier, Knip
+- **Icons**: [Lucide Icons](https://lucide.dev/icons/)
 
 ## Run Locally
 
-Clone the project
-
 ```bash
-  git clone https://github.com/satnaing/shadcn-admin.git
+git clone https://github.com/polite-007/shadcn-console-ui.git
+cd shadcn-console-ui
+pnpm install
+pnpm dev
 ```
 
-Go to the project directory
+## Syncing Upstream Updates
+
+This repository keeps the original git history from `satnaing/shadcn-admin` so upstream improvements can be merged cleanly:
 
 ```bash
-  cd shadcn-admin
+git remote add upstream https://github.com/satnaing/shadcn-admin.git
+git fetch upstream
+git merge upstream/main
 ```
 
-Install dependencies (pnpm 10 or newer)
+## Credits
 
-```bash
-  pnpm install
-```
-
-Start the server
-
-```bash
-  pnpm run dev
-```
-
-## Sponsoring this project ❤️
-
-If you find this project helpful or use this in your own work, consider [sponsoring me](https://github.com/sponsors/satnaing) to support development and maintenance. You can [buy me a coffee](https://buymeacoffee.com/satnaing) as well. Don’t worry, every penny helps. Thank you! 🙏
-
-For questions or sponsorship inquiries, feel free to reach out at [satnaingdev@gmail.com](mailto:satnaingdev@gmail.com).
-
-### Current Sponsors
-
-<table>
-  <tr>
-    <td align="center" width="140">
-      <a href="https://www.shadcnblocks.com/admin-dashboard">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/sponsors/shadcnblocks-white.svg">
-          <img src=".github/assets/sponsors/shadcnblocks.svg" alt="" height="64">
-        </picture>
-        <br>
-        <b>Shadcnblocks</b>
-      </a>
-    </td>
-    <td align="center" width="140">
-      <a href="mailto:satnaingdev@gmail.com?subject=shadcn-admin%20sponsorship">Your logo here</a>
-    </td>
-  </tr>
-</table>
-
-## Author
-
-Crafted with 🤍 by [@satnaing](https://github.com/satnaing)
+- Original foundation & architecture: [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin) by [@satnaing](https://github.com/satnaing)
+- Console UI restyle & expanded theme system: [@polite-007](https://github.com/polite-007)
 
 ## License
 
-Licensed under the [MIT License](https://choosealicense.com/licenses/mit/)
+Licensed under the [MIT License](./LICENSE). Original copyright notices are preserved.
