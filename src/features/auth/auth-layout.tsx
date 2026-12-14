@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { Logo } from '@/assets/logo'
 
 type AuthLayoutProps = {
@@ -6,13 +7,20 @@ type AuthLayoutProps = {
 
 export function AuthLayout({ children }: AuthLayoutProps) {
   return (
-    <div className='container grid h-svh max-w-none items-center justify-center'>
-      <div className='mx-auto flex w-full flex-col justify-center space-y-2 py-8 sm:p-8'>
-        <div className='mb-4 flex items-center justify-center'>
-          <Logo className='me-2' />
-          <h1 className='text-xl font-medium'>Shadcn Admin</h1>
-        </div>
-        {children}
+    <div className='relative flex min-h-svh w-full flex-col bg-background'>
+      <header className='flex h-16 items-center px-6 sm:px-8'>
+        <Link
+          to='/'
+          className='inline-flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-85'
+        >
+          <Logo className='size-6' />
+          <span className='text-base font-semibold tracking-tight'>
+            Shadcn Admin
+          </span>
+        </Link>
+      </header>
+      <div className='flex flex-1 items-center justify-center px-6 pb-16'>
+        <div className='w-full max-w-[390px]'>{children}</div>
       </div>
     </div>
   )

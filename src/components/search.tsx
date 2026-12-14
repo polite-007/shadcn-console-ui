@@ -14,7 +14,7 @@ export function Search({
       {...props}
       variant='outline'
       className={cn(
-        'group relative h-8 w-full flex-1 justify-start rounded-md bg-muted/25 text-sm font-normal text-muted-foreground shadow-none hover:bg-accent sm:w-40 sm:pe-12 md:flex-none lg:w-52 xl:w-64',
+        'group relative h-8 w-full flex-1 justify-start rounded-control border-input bg-muted/45 px-3 text-sm font-normal text-muted-foreground shadow-none hover:border-foreground/25 hover:bg-muted/70 hover:text-foreground sm:w-44 sm:pe-12 md:flex-none lg:w-56 xl:w-64 dark:bg-white/[0.045] dark:hover:bg-white/[0.08]',
         className
       )}
       aria-keyshortcuts='Meta+K Control+K'
@@ -22,11 +22,10 @@ export function Search({
     >
       <SearchIcon
         aria-hidden='true'
-        className='absolute inset-s-1.5 top-1/2 -translate-y-1/2'
-        size={16}
+        className='absolute inset-s-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground'
       />
-      <span className='ms-4'>{placeholder}</span>
-      <kbd className='pointer-events-none absolute inset-e-[0.3rem] top-[0.3rem] hidden h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium opacity-100 select-none group-hover:bg-accent sm:flex'>
+      <span className='ms-4.5'>{placeholder}</span>
+      <kbd className='pointer-events-none absolute inset-e-1.5 top-1/2 hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded-full border border-border/80 bg-background/70 px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100 select-none sm:flex'>
         <span className='text-xs'>⌘</span>K
       </kbd>
     </Button>

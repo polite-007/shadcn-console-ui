@@ -1,83 +1,72 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
+const sales = [
+  {
+    name: 'Olivia Martin',
+    email: 'olivia.martin@email.com',
+    avatar: '/avatars/01.png',
+    fallback: 'OM',
+    amount: '+$1,999.00',
+  },
+  {
+    name: 'Jackson Lee',
+    email: 'jackson.lee@email.com',
+    avatar: '/avatars/02.png',
+    fallback: 'JL',
+    amount: '+$39.00',
+  },
+  {
+    name: 'Isabella Nguyen',
+    email: 'isabella.nguyen@email.com',
+    avatar: '/avatars/03.png',
+    fallback: 'IN',
+    amount: '+$299.00',
+  },
+  {
+    name: 'William Kim',
+    email: 'will@email.com',
+    avatar: '/avatars/04.png',
+    fallback: 'WK',
+    amount: '+$99.00',
+  },
+  {
+    name: 'Sofia Davis',
+    email: 'sofia.davis@email.com',
+    avatar: '/avatars/05.png',
+    fallback: 'SD',
+    amount: '+$39.00',
+  },
+]
+
 export function RecentSales() {
   return (
-    <div className='space-y-8'>
-      <div className='flex items-center gap-4'>
-        <Avatar className='h-9 w-9'>
-          <AvatarImage src='/avatars/01.png' alt='Avatar' />
-          <AvatarFallback>OM</AvatarFallback>
-        </Avatar>
-        <div className='flex flex-1 flex-wrap items-center justify-between'>
-          <div className='space-y-1'>
-            <p className='text-sm leading-none font-medium'>Olivia Martin</p>
-            <p className='text-sm text-muted-foreground'>
-              olivia.martin@email.com
-            </p>
+    <div className='divide-y divide-border/60'>
+      {sales.map((item) => (
+        <div
+          key={item.email}
+          className='flex items-center gap-3.5 py-3.5 first:pt-1 last:pb-0'
+        >
+          <Avatar className='size-9 ring-1 ring-border/70'>
+            <AvatarImage src={item.avatar} alt={item.name} />
+            <AvatarFallback className='bg-primary/15 text-xs font-semibold text-primary'>
+              {item.fallback}
+            </AvatarFallback>
+          </Avatar>
+          <div className='flex min-w-0 flex-1 items-center justify-between gap-2'>
+            <div className='min-w-0 space-y-0.5'>
+              <p className='truncate text-sm leading-none font-medium'>
+                {item.name}
+              </p>
+              <p className='truncate text-xs text-muted-foreground'>
+                {item.email}
+              </p>
+            </div>
+            <div className='font-mono text-sm font-semibold text-emerald-500 tabular-nums dark:text-emerald-400'>
+              {item.amount}
+            </div>
           </div>
-          <div className='font-medium'>+$1,999.00</div>
         </div>
-      </div>
-      <div className='flex items-center gap-4'>
-        <Avatar className='flex h-9 w-9 items-center justify-center space-y-0 border'>
-          <AvatarImage src='/avatars/02.png' alt='Avatar' />
-          <AvatarFallback>JL</AvatarFallback>
-        </Avatar>
-        <div className='flex flex-1 flex-wrap items-center justify-between'>
-          <div className='space-y-1'>
-            <p className='text-sm leading-none font-medium'>Jackson Lee</p>
-            <p className='text-sm text-muted-foreground'>
-              jackson.lee@email.com
-            </p>
-          </div>
-          <div className='font-medium'>+$39.00</div>
-        </div>
-      </div>
-      <div className='flex items-center gap-4'>
-        <Avatar className='h-9 w-9'>
-          <AvatarImage src='/avatars/03.png' alt='Avatar' />
-          <AvatarFallback>IN</AvatarFallback>
-        </Avatar>
-        <div className='flex flex-1 flex-wrap items-center justify-between'>
-          <div className='space-y-1'>
-            <p className='text-sm leading-none font-medium'>Isabella Nguyen</p>
-            <p className='text-sm text-muted-foreground'>
-              isabella.nguyen@email.com
-            </p>
-          </div>
-          <div className='font-medium'>+$299.00</div>
-        </div>
-      </div>
-
-      <div className='flex items-center gap-4'>
-        <Avatar className='h-9 w-9'>
-          <AvatarImage src='/avatars/04.png' alt='Avatar' />
-          <AvatarFallback>WK</AvatarFallback>
-        </Avatar>
-        <div className='flex flex-1 flex-wrap items-center justify-between'>
-          <div className='space-y-1'>
-            <p className='text-sm leading-none font-medium'>William Kim</p>
-            <p className='text-sm text-muted-foreground'>will@email.com</p>
-          </div>
-          <div className='font-medium'>+$99.00</div>
-        </div>
-      </div>
-
-      <div className='flex items-center gap-4'>
-        <Avatar className='h-9 w-9'>
-          <AvatarImage src='/avatars/05.png' alt='Avatar' />
-          <AvatarFallback>SD</AvatarFallback>
-        </Avatar>
-        <div className='flex flex-1 flex-wrap items-center justify-between'>
-          <div className='space-y-1'>
-            <p className='text-sm leading-none font-medium'>Sofia Davis</p>
-            <p className='text-sm text-muted-foreground'>
-              sofia.davis@email.com
-            </p>
-          </div>
-          <div className='font-medium'>+$39.00</div>
-        </div>
-      </div>
+      ))}
     </div>
   )
 }

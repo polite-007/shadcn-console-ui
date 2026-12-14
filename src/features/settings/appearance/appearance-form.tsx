@@ -129,19 +129,19 @@ export function AppearanceForm() {
                     <FormControl>
                       <RadioGroupItem value='dark' className='sr-only' />
                     </FormControl>
-                    <div className='items-center rounded-md border-2 border-muted bg-popover p-1 hover:bg-accent hover:text-accent-foreground'>
-                      <div className='space-y-2 rounded-sm bg-slate-950 p-2'>
-                        <div className='space-y-2 rounded-md bg-slate-800 p-2 shadow-xs'>
-                          <div className='h-2 w-20 rounded-lg bg-slate-400' />
-                          <div className='h-2 w-25 rounded-lg bg-slate-400' />
+                    <div className='items-center rounded-lg border-2 border-muted bg-popover p-1 hover:border-accent'>
+                      <div className='space-y-2 rounded-md bg-[#1c1c1c] p-2'>
+                        <div className='space-y-2 rounded-md border border-white/10 bg-[#262626] p-2'>
+                          <div className='h-2 w-20 rounded-full bg-white/35' />
+                          <div className='h-2 w-25 rounded-full bg-white/20' />
                         </div>
-                        <div className='flex items-center space-x-2 rounded-md bg-slate-800 p-2 shadow-xs'>
-                          <div className='h-4 w-4 rounded-full bg-slate-400' />
-                          <div className='h-2 w-25 rounded-lg bg-slate-400' />
+                        <div className='flex items-center space-x-2 rounded-md border border-white/10 bg-[#262626] p-2'>
+                          <div className='h-4 w-4 rounded-full bg-[#2573d1]' />
+                          <div className='h-2 w-25 rounded-full bg-white/30' />
                         </div>
-                        <div className='flex items-center space-x-2 rounded-md bg-slate-800 p-2 shadow-xs'>
-                          <div className='h-4 w-4 rounded-full bg-slate-400' />
-                          <div className='h-2 w-25 rounded-lg bg-slate-400' />
+                        <div className='flex items-center space-x-2 rounded-md border border-white/10 bg-[#262626] p-2'>
+                          <div className='h-4 w-4 rounded-full bg-white/25' />
+                          <div className='h-2 w-25 rounded-full bg-white/30' />
                         </div>
                       </div>
                     </div>

@@ -21,10 +21,15 @@ export function ProfileDropdown() {
     <>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <Button variant='ghost' className='relative h-8 w-8 rounded-full'>
-            <Avatar className='h-8 w-8'>
+          <Button
+            variant='ghost'
+            className='relative size-8 rounded-full p-0 ring-1 ring-border/70 hover:ring-primary/50'
+          >
+            <Avatar className='size-8'>
               <AvatarImage src='/avatars/01.png' alt='@shadcn' />
-              <AvatarFallback>SN</AvatarFallback>
+              <AvatarFallback className='bg-primary/20 text-xs font-semibold text-primary'>
+                SN
+              </AvatarFallback>
             </Avatar>
           </Button>
         </DropdownMenuTrigger>

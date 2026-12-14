@@ -25,10 +25,13 @@ export function TopNav({ className, links, ...props }: TopNavProps) {
         <DropdownMenuTrigger asChild>
           <Button
             size='icon'
-            variant='outline'
-            className={cn('md:size-7 lg:hidden', className)}
+            variant='ghost'
+            className={cn(
+              'size-8 rounded-full text-muted-foreground hover:text-foreground lg:hidden',
+              className
+            )}
           >
-            <Menu />
+            <Menu className='size-4' />
             <span className='sr-only'>Toggle navigation menu</span>
           </Button>
         </DropdownMenuTrigger>
@@ -48,10 +51,7 @@ export function TopNav({ className, links, ...props }: TopNavProps) {
       </DropdownMenu>
 
       <nav
-        className={cn(
-          'hidden items-center space-x-4 lg:flex lg:space-x-4 xl:space-x-6',
-          className
-        )}
+        className={cn('hidden items-center gap-1 lg:flex', className)}
         {...props}
       >
         {links.map(({ title, href, isActive, disabled }) => (
@@ -59,7 +59,13 @@ export function TopNav({ className, links, ...props }: TopNavProps) {
             key={`${title}-${href}`}
             to={href}
             disabled={disabled}
-            className={`text-sm font-medium transition-colors hover:text-primary ${isActive ? '' : 'text-muted-foreground'}`}
+            className={cn(
+              'rounded-control px-3 py-1.5 text-sm font-medium transition-colors',
+              isActive
+                ? 'text-foreground'
+                : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
+              disabled && 'pointer-events-none opacity-45'
+            )}
           >
             {title}
           </Link>

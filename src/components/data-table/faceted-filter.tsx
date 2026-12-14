@@ -41,24 +41,25 @@ export function DataTableFacetedFilter<TData, TValue>({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant='outline' size='sm' className='h-8 border-dashed'>
-          <PlusCircledIcon className='size-4' />
+        <Button
+          variant='outline'
+          size='sm'
+          className='h-8 border-dashed text-xs font-medium'
+        >
+          <PlusCircledIcon className='size-3.5' />
           {title}
           {selectedValues?.size > 0 && (
             <>
               <Separator orientation='vertical' className='mx-2 h-4' />
               <Badge
                 variant='secondary'
-                className='rounded-sm px-1 font-normal lg:hidden'
+                className='px-1.5 font-mono font-normal lg:hidden'
               >
                 {selectedValues.size}
               </Badge>
               <div className='hidden space-x-1 lg:flex'>
                 {selectedValues.size > 2 ? (
-                  <Badge
-                    variant='secondary'
-                    className='rounded-sm px-1 font-normal'
-                  >
+                  <Badge variant='secondary' className='px-1.5 font-normal'>
                     {selectedValues.size} selected
                   </Badge>
                 ) : (
@@ -68,7 +69,7 @@ export function DataTableFacetedFilter<TData, TValue>({
                       <Badge
                         variant='secondary'
                         key={option.value}
-                        className='rounded-sm px-1 font-normal'
+                        className='px-1.5 font-normal'
                       >
                         {option.label}
                       </Badge>
@@ -104,13 +105,15 @@ export function DataTableFacetedFilter<TData, TValue>({
                   >
                     <div
                       className={cn(
-                        'flex size-4 items-center justify-center rounded-sm border border-primary',
+                        'flex size-4 items-center justify-center rounded-full border border-primary',
                         isSelected
                           ? 'bg-primary text-primary-foreground'
                           : 'opacity-50 [&_svg]:invisible'
                       )}
                     >
-                      <CheckIcon className={cn('h-4 w-4 text-background')} />
+                      <CheckIcon
+                        className={cn('size-3 text-primary-foreground')}
+                      />
                     </div>
                     {option.icon && (
                       <option.icon className='size-4 text-muted-foreground' />

@@ -7,31 +7,34 @@ import { UserAuthForm } from './components/user-auth-form'
 
 export function SignIn2() {
   return (
-    <div className='relative container grid h-svh flex-col items-center justify-center lg:max-w-none lg:grid-cols-2 lg:px-0'>
-      <div className='lg:p-8'>
-        <div className='mx-auto flex w-full flex-col justify-center space-y-2 py-8 sm:w-120 sm:p-8'>
-          <div className='mb-4 flex items-center justify-center'>
-            <Logo className='me-2' />
-            <h1 className='text-xl font-medium'>Shadcn Admin</h1>
-          </div>
-        </div>
-        <div className='mx-auto flex w-full max-w-sm flex-col justify-center space-y-2'>
+    <div className='relative grid min-h-svh bg-background lg:grid-cols-2'>
+      <div className='relative flex flex-col justify-center p-6 sm:p-10'>
+        <Link
+          to='/'
+          className='absolute inset-s-6 top-6 inline-flex items-center gap-2.5 text-foreground sm:inset-s-8'
+        >
+          <Logo className='size-6' />
+          <span className='text-base font-semibold tracking-tight'>
+            Shadcn Admin
+          </span>
+        </Link>
+        <div className='mx-auto flex w-full max-w-[390px] flex-col justify-center gap-6'>
           <div className='flex flex-col space-y-2 text-start'>
-            <h2 className='text-lg font-semibold tracking-tight'>Sign in</h2>
+            <h1 className='text-2xl font-bold tracking-tight'>Sign in</h1>
             <p className='text-sm text-muted-foreground'>
               Enter your email and password below to log into{' '}
               <br className='max-sm:hidden' /> your account. Don't have an
               account?{' '}
               <Link
                 to='/sign-up'
-                className='text-nowrap underline underline-offset-4 hover:text-primary'
+                className='font-medium text-nowrap text-foreground underline underline-offset-4 hover:text-primary'
               >
                 Sign Up
               </Link>
             </p>
           </div>
           <UserAuthForm />
-          <p className='px-8 text-center text-sm text-muted-foreground'>
+          <p className='text-center text-xs text-muted-foreground'>
             By clicking sign in, you agree to our{' '}
             <a
               href='/terms'
@@ -53,7 +56,7 @@ export function SignIn2() {
 
       <div
         className={cn(
-          'relative h-full overflow-hidden bg-muted max-lg:hidden',
+          'relative h-full overflow-hidden border-s border-border/70 bg-card max-lg:hidden',
           '[&>img]:absolute [&>img]:top-[15%] [&>img]:left-20 [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>img]:object-top-left [&>img]:select-none'
         )}
       >

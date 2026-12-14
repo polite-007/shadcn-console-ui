@@ -150,10 +150,10 @@ export function DataTableBulkActions<TData>({
       >
         <div
           className={cn(
-            'p-2 shadow-xl',
-            'rounded-xl border',
-            'bg-background/95 backdrop-blur-lg supports-backdrop-filter:bg-background/60',
-            'flex items-center gap-x-2'
+            'px-3 py-2 shadow-xl',
+            'rounded-full border border-border/80',
+            'bg-card/95 backdrop-blur-xl supports-backdrop-filter:bg-card/80',
+            'flex items-center gap-x-2.5'
           )}
         >
           <Tooltip>
@@ -187,7 +187,7 @@ export function DataTableBulkActions<TData>({
           >
             <Badge
               variant='default'
-              className='min-w-8 rounded-lg'
+              className='min-w-7 rounded-full font-mono'
               aria-label={`${selectedCount} selected`}
             >
               {selectedCount}

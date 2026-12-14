@@ -3,15 +3,18 @@ import { getCookie, setCookie } from '@/lib/cookies'
 
 export type Collapsible = 'offcanvas' | 'icon' | 'none'
 type Variant = 'inset' | 'sidebar' | 'floating'
+export type ContentWidth = 'full' | 'centered'
 
 // Cookie constants following the pattern from sidebar.tsx
 const LAYOUT_COLLAPSIBLE_COOKIE_NAME = 'layout_collapsible'
 const LAYOUT_VARIANT_COOKIE_NAME = 'layout_variant'
+const LAYOUT_CONTENT_WIDTH_COOKIE_NAME = 'layout_content_width'
 const LAYOUT_COOKIE_MAX_AGE = 60 * 60 * 24 * 7 // 7 days
 
 // Default values
 const DEFAULT_VARIANT = 'inset'
 const DEFAULT_COLLAPSIBLE = 'icon'
+const DEFAULT_CONTENT_WIDTH: ContentWidth = 'full'
 
 type LayoutContextType = {
   resetLayout: () => void
@@ -23,6 +26,10 @@ type LayoutContextType = {
   defaultVariant: Variant
   variant: Variant
   setVariant: (variant: Variant) => void
+
+  defaultContentWidth: ContentWidth
+  contentWidth: ContentWidth
+  setContentWidth: (width: ContentWidth) => void
 }
 
 const LayoutContext = createContext<LayoutContextType | null>(null)
@@ -42,6 +49,13 @@ export function LayoutProvider({ children }: LayoutProviderProps) {
     return (saved as Variant) || DEFAULT_VARIANT
   })
 
+  const [contentWidth, _setContentWidth] = useState<ContentWidth>(() => {
+    const saved = getCookie(LAYOUT_CONTENT_WIDTH_COOKIE_NAME)
+    return saved === 'centered' || saved === 'full'
+      ? saved
+      : DEFAULT_CONTENT_WIDTH
+  })
+
   const setCollapsible = (newCollapsible: Collapsible) => {
     _setCollapsible(newCollapsible)
     setCookie(
@@ -56,9 +70,15 @@ export function LayoutProvider({ children }: LayoutProviderProps) {
     setCookie(LAYOUT_VARIANT_COOKIE_NAME, newVariant, LAYOUT_COOKIE_MAX_AGE)
   }
 
+  const setContentWidth = (newWidth: ContentWidth) => {
+    _setContentWidth(newWidth)
+    setCookie(LAYOUT_CONTENT_WIDTH_COOKIE_NAME, newWidth, LAYOUT_COOKIE_MAX_AGE)
+  }
+
   const resetLayout = () => {
     setCollapsible(DEFAULT_COLLAPSIBLE)
     setVariant(DEFAULT_VARIANT)
+    setContentWidth(DEFAULT_CONTENT_WIDTH)
   }
 
   const contextValue: LayoutContextType = {
@@ -69,6 +89,9 @@ export function LayoutProvider({ children }: LayoutProviderProps) {
     defaultVariant: DEFAULT_VARIANT,
     variant,
     setVariant,
+    defaultContentWidth: DEFAULT_CONTENT_WIDTH,
+    contentWidth,
+    setContentWidth,
   }
 
   return <LayoutContext value={contextValue}>{children}</LayoutContext>

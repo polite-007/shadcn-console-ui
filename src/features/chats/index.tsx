@@ -96,11 +96,11 @@ export function Chats() {
 
               <label
                 className={cn(
-                  'focus-within:ring-1 focus-within:ring-ring focus-within:outline-hidden',
-                  'flex h-10 w-full items-center space-x-0 rounded-md border border-border ps-2'
+                  'focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/35 focus-within:outline-hidden',
+                  'flex h-9 w-full items-center space-x-0 rounded-control border border-input bg-transparent ps-3 pe-2 dark:bg-white/[0.045]'
                 )}
               >
-                <SearchIcon size={15} className='me-2 stroke-slate-500' />
+                <SearchIcon size={15} className='me-2 text-muted-foreground' />
                 <span className='sr-only'>Search</span>
                 <input
                   type='text'
@@ -125,9 +125,10 @@ export function Chats() {
                     <button
                       type='button'
                       className={cn(
-                        'group hover:bg-accent hover:text-accent-foreground',
-                        `flex w-full rounded-md px-2 py-2 text-start text-sm`,
-                        selectedUser?.id === id && 'sm:bg-muted'
+                        'group transition-colors hover:bg-muted/70 hover:text-foreground',
+                        'flex w-full rounded-lg px-2.5 py-2 text-start text-sm',
+                        selectedUser?.id === id &&
+                          'sm:bg-sidebar-accent sm:text-sidebar-accent-foreground'
                       )}
                       onClick={() => {
                         setSelectedUser(chatUsr)
@@ -162,12 +163,12 @@ export function Chats() {
           {selectedUser ? (
             <div
               className={cn(
-                'absolute inset-0 start-full z-50 hidden w-full flex-1 flex-col border bg-background shadow-xs sm:static sm:z-auto sm:flex sm:rounded-md',
+                'absolute inset-0 start-full z-50 hidden w-full flex-1 flex-col overflow-hidden border border-border bg-card sm:static sm:z-auto sm:flex sm:rounded-xl',
                 mobileSelectedUser && 'inset-s-0 flex'
               )}
             >
               {/* Top Part */}
-              <div className='mb-1 flex flex-none justify-between bg-card p-4 shadow-lg sm:rounded-t-md'>
+              <div className='flex flex-none justify-between border-b border-border/70 bg-card p-4'>
                 {/* Left */}
                 <div className='flex gap-3'>
                   <Button
@@ -237,18 +238,18 @@ export function Chats() {
                               <div
                                 key={`${msg.sender}-${msg.timestamp}-${index}`}
                                 className={cn(
-                                  'chat-box max-w-72 px-3 py-2 wrap-break-word shadow-lg',
+                                  'chat-box max-w-72 px-3.5 py-2 text-sm wrap-break-word',
                                   msg.sender === 'You'
-                                    ? 'self-end rounded-[16px_16px_0_16px] bg-primary/90 text-primary-foreground/75'
-                                    : 'self-start rounded-[16px_16px_16px_0] bg-muted'
+                                    ? 'self-end rounded-[18px_18px_4px_18px] bg-primary text-primary-foreground'
+                                    : 'self-start rounded-[18px_18px_18px_4px] border border-border/60 bg-background/70'
                                 )}
                               >
                                 {msg.message}{' '}
                                 <span
                                   className={cn(
-                                    'mt-1 block text-xs font-light text-foreground/75 italic',
+                                    'mt-1 block text-[11px] font-normal text-muted-foreground',
                                     msg.sender === 'You' &&
-                                      'text-end text-primary-foreground/85'
+                                      'text-end text-primary-foreground/80'
                                   )}
                                 >
                                   {format(msg.timestamp, 'h:mm a')}
@@ -262,13 +263,13 @@ export function Chats() {
                   </div>
                 </div>
                 <form className='flex w-full flex-none gap-2'>
-                  <div className='flex flex-1 items-center gap-2 rounded-md border border-input bg-card px-2 py-1 focus-within:ring-1 focus-within:ring-ring focus-within:outline-hidden lg:gap-4'>
+                  <div className='flex flex-1 items-center gap-2 rounded-control border border-input bg-background/70 px-2 py-1 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/35 focus-within:outline-hidden lg:gap-3 dark:bg-white/[0.045]'>
                     <div className='space-x-1'>
                       <Button
                         size='icon'
                         type='button'
                         variant='ghost'
-                        className='h-8 rounded-md'
+                        className='size-8 rounded-full'
                       >
                         <Plus size={20} className='stroke-muted-foreground' />
                       </Button>
@@ -276,7 +277,7 @@ export function Chats() {
                         size='icon'
                         type='button'
                         variant='ghost'
-                        className='hidden h-8 rounded-md lg:inline-flex'
+                        className='hidden size-8 rounded-full lg:inline-flex'
                       >
                         <ImagePlus
                           size={20}
@@ -287,7 +288,7 @@ export function Chats() {
                         size='icon'
                         type='button'
                         variant='ghost'
-                        className='hidden h-8 rounded-md lg:inline-flex'
+                        className='hidden size-8 rounded-full lg:inline-flex'
                       >
                         <Paperclip
                           size={20}
@@ -300,15 +301,15 @@ export function Chats() {
                       <input
                         type='text'
                         placeholder='Type your messages...'
-                        className='h-8 w-full bg-inherit focus-visible:outline-hidden'
+                        className='h-8 w-full bg-transparent text-sm focus-visible:outline-hidden'
                       />
                     </label>
                     <Button
                       variant='ghost'
                       size='icon'
-                      className='hidden sm:inline-flex'
+                      className='hidden size-8 rounded-full text-primary hover:bg-accent sm:inline-flex'
                     >
-                      <Send size={20} />
+                      <Send className='size-4' />
                     </Button>
                   </div>
                   <Button className='h-full sm:hidden'>
@@ -320,7 +321,7 @@ export function Chats() {
           ) : (
             <div
               className={cn(
-                'absolute inset-0 start-full z-50 hidden w-full flex-1 flex-col justify-center rounded-md border bg-card shadow-xs sm:static sm:z-auto sm:flex'
+                'absolute inset-0 start-full z-50 hidden w-full flex-1 flex-col justify-center rounded-xl border border-border bg-card sm:static sm:z-auto sm:flex'
               )}
             >
               <div className='flex flex-col items-center space-y-6'>

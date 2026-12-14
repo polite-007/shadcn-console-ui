@@ -1,75 +1,75 @@
-import { Area, AreaChart, ResponsiveContainer, XAxis, YAxis } from 'recharts'
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 
 const data = [
-  {
-    name: 'Mon',
-    clicks: Math.floor(Math.random() * 900) + 100,
-    uniques: Math.floor(Math.random() * 700) + 80,
-  },
-  {
-    name: 'Tue',
-    clicks: Math.floor(Math.random() * 900) + 100,
-    uniques: Math.floor(Math.random() * 700) + 80,
-  },
-  {
-    name: 'Wed',
-    clicks: Math.floor(Math.random() * 900) + 100,
-    uniques: Math.floor(Math.random() * 700) + 80,
-  },
-  {
-    name: 'Thu',
-    clicks: Math.floor(Math.random() * 900) + 100,
-    uniques: Math.floor(Math.random() * 700) + 80,
-  },
-  {
-    name: 'Fri',
-    clicks: Math.floor(Math.random() * 900) + 100,
-    uniques: Math.floor(Math.random() * 700) + 80,
-  },
-  {
-    name: 'Sat',
-    clicks: Math.floor(Math.random() * 900) + 100,
-    uniques: Math.floor(Math.random() * 700) + 80,
-  },
-  {
-    name: 'Sun',
-    clicks: Math.floor(Math.random() * 900) + 100,
-    uniques: Math.floor(Math.random() * 700) + 80,
-  },
+  { name: 'Mon', clicks: 640, uniques: 420 },
+  { name: 'Tue', clicks: 790, uniques: 510 },
+  { name: 'Wed', clicks: 710, uniques: 485 },
+  { name: 'Thu', clicks: 920, uniques: 615 },
+  { name: 'Fri', clicks: 860, uniques: 580 },
+  { name: 'Sat', clicks: 540, uniques: 370 },
+  { name: 'Sun', clicks: 680, uniques: 445 },
 ]
 
 export function AnalyticsChart() {
   return (
-    <ResponsiveContainer width='100%' height={300}>
-      <AreaChart data={data}>
+    <ResponsiveContainer width='100%' height={290}>
+      <AreaChart
+        data={data}
+        margin={{ top: 8, right: 8, bottom: 0, left: -12 }}
+      >
+        <defs>
+          <linearGradient id='analytics-clicks' x1='0' y1='0' x2='0' y2='1'>
+            <stop offset='0%' stopColor='var(--chart-1)' stopOpacity={0.3} />
+            <stop offset='100%' stopColor='var(--chart-1)' stopOpacity={0} />
+          </linearGradient>
+          <linearGradient id='analytics-uniques' x1='0' y1='0' x2='0' y2='1'>
+            <stop offset='0%' stopColor='var(--chart-2)' stopOpacity={0.25} />
+            <stop offset='100%' stopColor='var(--chart-2)' stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        <CartesianGrid vertical={false} stroke='var(--border)' />
         <XAxis
           dataKey='name'
-          stroke='#888888'
+          stroke='var(--muted-foreground)'
           fontSize={12}
           tickLine={false}
           axisLine={false}
         />
         <YAxis
-          stroke='#888888'
+          stroke='var(--muted-foreground)'
           fontSize={12}
           tickLine={false}
           axisLine={false}
         />
+        <Tooltip
+          contentStyle={{
+            backgroundColor: 'var(--popover)',
+            borderColor: 'var(--border)',
+            borderRadius: '0.75rem',
+            fontSize: '12px',
+          }}
+        />
         <Area
           type='monotone'
           dataKey='clicks'
-          stroke='currentColor'
-          className='text-primary'
-          fill='currentColor'
-          fillOpacity={0.15}
+          stroke='var(--chart-1)'
+          strokeWidth={2}
+          fill='url(#analytics-clicks)'
         />
         <Area
           type='monotone'
           dataKey='uniques'
-          stroke='currentColor'
-          className='text-muted-foreground'
-          fill='currentColor'
-          fillOpacity={0.1}
+          stroke='var(--chart-2)'
+          strokeWidth={2}
+          fill='url(#analytics-uniques)'
         />
       </AreaChart>
     </ResponsiveContainer>

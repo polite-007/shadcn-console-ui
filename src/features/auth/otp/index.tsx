@@ -1,44 +1,32 @@
 import { Link } from '@tanstack/react-router'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
 import { AuthLayout } from '../auth-layout'
 import { OtpForm } from './components/otp-form'
 
 export function Otp() {
   return (
     <AuthLayout>
-      <Card className='max-w-md gap-4'>
-        <CardHeader>
-          <CardTitle className='text-base tracking-tight'>
+      <div className='flex flex-col gap-6'>
+        <div className='space-y-2'>
+          <h1 className='text-2xl font-bold tracking-tight'>
             Two-factor Authentication
-          </CardTitle>
-          <CardDescription>
-            Please enter the authentication code. <br /> We have sent the
-            authentication code to your email.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <OtpForm />
-        </CardContent>
-        <CardFooter>
-          <p className='px-8 text-center text-sm text-muted-foreground'>
-            Haven't received it?{' '}
-            <Link
-              to='/sign-in'
-              className='underline underline-offset-4 hover:text-primary'
-            >
-              Resend a new code.
-            </Link>
-            .
+          </h1>
+          <p className='text-sm text-muted-foreground'>
+            Please enter the 6-digit authentication code we sent to your email.
           </p>
-        </CardFooter>
-      </Card>
+        </div>
+
+        <OtpForm />
+
+        <p className='text-center text-xs text-muted-foreground'>
+          Haven't received it?{' '}
+          <Link
+            to='/sign-in'
+            className='font-medium text-foreground underline underline-offset-4 hover:text-primary'
+          >
+            Resend a new code.
+          </Link>
+        </p>
+      </div>
     </AuthLayout>
   )
 }

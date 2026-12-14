@@ -8,6 +8,7 @@ const FONT_COOKIE_NAME = 'font'
 const FONT_COOKIE_MAX_AGE = 60 * 60 * 24 * 365 // 1 year
 
 type FontContextType = {
+  defaultFont: Font
   font: Font
   setFont: (font: Font) => void
   resetFont: () => void
@@ -44,7 +45,9 @@ export function FontProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <FontContext value={{ font, setFont, resetFont }}>{children}</FontContext>
+    <FontContext value={{ defaultFont: fonts[0], font, setFont, resetFont }}>
+      {children}
+    </FontContext>
   )
 }
 
@@ -56,3 +59,6 @@ export const useFont = () => {
   }
   return context
 }
+
+// eslint-disable-next-line react-refresh/only-export-components
+export const useOptionalFont = () => useContext(FontContext)

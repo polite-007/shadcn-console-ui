@@ -4,6 +4,7 @@ import { render, type RenderResult } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 import { getCookie, setCookie } from '@/lib/cookies'
 import { DirectionProvider } from '@/context/direction-provider'
+import { FontProvider } from '@/context/font-provider'
 import { LayoutProvider } from '@/context/layout-provider'
 import { ThemeProvider } from '@/context/theme-provider'
 import { SidebarProvider } from '@/components/ui/sidebar'
@@ -17,11 +18,13 @@ async function renderConfigDrawer({
   return await render(
     <DirectionProvider>
       <ThemeProvider>
-        <LayoutProvider>
-          <SidebarProvider defaultOpen={sidebarDefaultOpen}>
-            <ConfigDrawer />
-          </SidebarProvider>
-        </LayoutProvider>
+        <FontProvider>
+          <LayoutProvider>
+            <SidebarProvider defaultOpen={sidebarDefaultOpen}>
+              <ConfigDrawer />
+            </SidebarProvider>
+          </LayoutProvider>
+        </FontProvider>
       </ThemeProvider>
     </DirectionProvider>
   )
@@ -43,7 +46,14 @@ describe('ConfigDrawer (integration)', () => {
     clearCookies()
 
     document.documentElement.classList.remove('light', 'dark')
+    document.documentElement.classList.forEach((cls) => {
+      if (cls.startsWith('font-'))
+        document.documentElement.classList.remove(cls)
+    })
     document.documentElement.removeAttribute('dir')
+    document.documentElement.removeAttribute('data-color-preset')
+    document.documentElement.removeAttribute('data-radius')
+    document.documentElement.removeAttribute('data-density')
   })
 
   it('opens the drawer and renders the sections', async () => {
@@ -56,9 +66,18 @@ describe('ConfigDrawer (integration)', () => {
     await expect.element(drawer).toBeInTheDocument()
 
     await expect.element(drawer.getByText(/^Theme$/i)).toBeInTheDocument()
+    await expect
+      .element(drawer.getByText(/^Color Preset$/i))
+      .toBeInTheDocument()
+    await expect.element(drawer.getByText(/^Font$/i)).toBeInTheDocument()
+    await expect.element(drawer.getByText(/^Radius$/i)).toBeInTheDocument()
+    await expect.element(drawer.getByText(/^Density$/i)).toBeInTheDocument()
     await expect.element(drawer.getByText(/^Layout$/i)).toBeInTheDocument()
     await expect
       .element(drawer.getByText(/^Sidebar$/i).first())
+      .toBeInTheDocument()
+    await expect
+      .element(drawer.getByText(/^Content Width$/i))
       .toBeInTheDocument()
     await expect.element(drawer.getByText(/^Direction$/i)).toBeInTheDocument()
     await expect
@@ -68,6 +87,70 @@ describe('ConfigDrawer (integration)', () => {
         })
       )
       .toBeInTheDocument()
+  })
+
+  describe('extended appearance presets', () => {
+    it('applies color preset, radius, density, font, and content width and resets them', async () => {
+      const screen = await renderConfigDrawer()
+      await openDrawer(screen)
+
+      await userEvent.click(
+        screen.getByRole('radio', { name: /color preset anthropic/i })
+      )
+      await vi.waitFor(() =>
+        expect(document.documentElement.getAttribute('data-color-preset')).toBe(
+          'anthropic'
+        )
+      )
+      expect(getCookie('vite-ui-color-preset')).toBe('anthropic')
+
+      await userEvent.click(
+        screen.getByRole('radio', { name: /^radius 0\.5$/i })
+      )
+      await vi.waitFor(() =>
+        expect(document.documentElement.getAttribute('data-radius')).toBe('0.5')
+      )
+      expect(getCookie('vite-ui-radius')).toBe('0.5')
+
+      await userEvent.click(
+        screen.getByRole('radio', { name: /density compact/i })
+      )
+      await vi.waitFor(() =>
+        expect(document.documentElement.getAttribute('data-density')).toBe(
+          'compact'
+        )
+      )
+      expect(getCookie('vite-ui-density')).toBe('compact')
+
+      await userEvent.click(screen.getByRole('radio', { name: /font serif/i }))
+      await vi.waitFor(() =>
+        expect(document.documentElement.classList.contains('font-serif')).toBe(
+          true
+        )
+      )
+
+      await userEvent.click(
+        screen.getByRole('radio', { name: /content width centered/i })
+      )
+      await vi.waitFor(() =>
+        expect(getCookie('layout_content_width')).toBe('centered')
+      )
+
+      await userEvent.click(
+        screen.getByRole('button', {
+          name: /reset all settings to default values/i,
+        })
+      )
+
+      await vi.waitFor(() => {
+        expect(
+          document.documentElement.getAttribute('data-color-preset')
+        ).toBeNull()
+        expect(document.documentElement.getAttribute('data-radius')).toBeNull()
+        expect(document.documentElement.getAttribute('data-density')).toBeNull()
+        expect(getCookie('layout_content_width')).toBe('full')
+      })
+    })
   })
 
   describe('theme preference', () => {

@@ -1,6 +1,13 @@
 import { type ChangeEvent, useState } from 'react'
 import { getRouteApi } from '@tanstack/react-router'
-import { SlidersHorizontal, ArrowUpAZ, ArrowDownAZ } from 'lucide-react'
+import {
+  ArrowDownAZ,
+  ArrowUpAZ,
+  LayoutGrid,
+  List,
+  SlidersHorizontal,
+} from 'lucide-react'
+import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -10,7 +17,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { Separator } from '@/components/ui/separator'
 import { ConfigDrawer } from '@/components/config-drawer'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
@@ -40,6 +46,7 @@ export function Apps() {
   const [sort, setSort] = useState(initSort)
   const [appType, setAppType] = useState(type)
   const [searchTerm, setSearchTerm] = useState(filter)
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
 
   const filteredApps = apps
     .sort((a, b) =>
@@ -84,7 +91,7 @@ export function Apps() {
   return (
     <>
       {/* ===== Top Heading ===== */}
-      <Header>
+      <Header fixed>
         <Search className='me-auto' />
         <ThemeSwitch />
         <ConfigDrawer />
@@ -94,23 +101,23 @@ export function Apps() {
       {/* ===== Content ===== */}
       <Main fixed>
         <div>
-          <h1 className='text-2xl font-bold tracking-tight'>
+          <h1 className='text-xl font-bold tracking-tight sm:text-2xl'>
             App Integrations
           </h1>
-          <p className='text-muted-foreground'>
+          <p className='text-sm text-muted-foreground'>
             Here&apos;s a list of your apps for the integration!
           </p>
         </div>
-        <div className='my-4 flex items-end justify-between sm:my-0 sm:items-center'>
-          <div className='flex flex-col gap-4 sm:my-4 sm:flex-row'>
+        <div className='my-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-border bg-card/85 p-3'>
+          <div className='flex flex-1 flex-wrap items-center gap-2'>
             <Input
               placeholder='Filter apps...'
-              className='h-9 w-40 lg:w-62.5'
+              className='h-8 w-44 lg:w-64'
               value={searchTerm}
               onChange={handleSearch}
             />
             <Select value={appType} onValueChange={handleTypeChange}>
-              <SelectTrigger className='w-36'>
+              <SelectTrigger size='sm' className='w-36'>
                 <SelectValue>{appText.get(appType)}</SelectValue>
               </SelectTrigger>
               <SelectContent>
@@ -121,53 +128,131 @@ export function Apps() {
             </Select>
           </div>
 
-          <Select value={sort} onValueChange={handleSortChange}>
-            <SelectTrigger className='w-16'>
-              <SelectValue>
-                <SlidersHorizontal size={18} />
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent align='end'>
-              <SelectItem value='asc'>
-                <div className='flex items-center gap-4'>
-                  <ArrowUpAZ size={16} />
-                  <span>Ascending</span>
-                </div>
-              </SelectItem>
-              <SelectItem value='desc'>
-                <div className='flex items-center gap-4'>
-                  <ArrowDownAZ size={16} />
-                  <span>Descending</span>
-                </div>
-              </SelectItem>
-            </SelectContent>
-          </Select>
+          <div className='flex items-center gap-2'>
+            <Select value={sort} onValueChange={handleSortChange}>
+              <SelectTrigger size='sm' className='w-16'>
+                <SelectValue>
+                  <SlidersHorizontal className='size-3.5' />
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent align='end'>
+                <SelectItem value='asc'>
+                  <div className='flex items-center gap-3'>
+                    <ArrowUpAZ className='size-4' />
+                    <span>Ascending</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value='desc'>
+                  <div className='flex items-center gap-3'>
+                    <ArrowDownAZ className='size-4' />
+                    <span>Descending</span>
+                  </div>
+                </SelectItem>
+              </SelectContent>
+            </Select>
+
+            <div
+              role='group'
+              aria-label='Display layout'
+              className='inline-flex items-center rounded-control border border-border/70 bg-muted/70 p-0.5'
+            >
+              <button
+                type='button'
+                aria-label='Grid view'
+                onClick={() => setViewMode('grid')}
+                className={cn(
+                  'inline-flex size-7 items-center justify-center rounded-control transition-all',
+                  viewMode === 'grid'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                <LayoutGrid className='size-3.5' />
+              </button>
+              <button
+                type='button'
+                aria-label='List view'
+                onClick={() => setViewMode('list')}
+                className={cn(
+                  'inline-flex size-7 items-center justify-center rounded-control transition-all',
+                  viewMode === 'list'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                <List className='size-3.5' />
+              </button>
+            </div>
+          </div>
         </div>
-        <Separator className='shadow-sm' />
-        <ul className='faded-bottom no-scrollbar grid gap-4 overflow-auto pt-4 pb-16 md:grid-cols-2 lg:grid-cols-3'>
+        <ul
+          className={cn(
+            'faded-bottom no-scrollbar overflow-auto pt-1 pb-16',
+            viewMode === 'grid'
+              ? 'grid gap-4 md:grid-cols-2 lg:grid-cols-3'
+              : 'flex flex-col gap-2.5'
+          )}
+        >
           {filteredApps.map((app) => (
             <li
               key={app.name}
-              className='rounded-lg border p-4 hover:shadow-md'
+              className={cn(
+                'rounded-xl border border-border bg-card transition-colors hover:border-foreground/20',
+                viewMode === 'grid'
+                  ? 'p-5'
+                  : 'flex items-center justify-between gap-4 px-5 py-3.5'
+              )}
             >
-              <div className='mb-8 flex items-center justify-between'>
-                <div
-                  className={`flex size-10 items-center justify-center rounded-lg bg-muted p-2`}
-                >
-                  {app.logo}
-                </div>
-                <Button
-                  variant='outline'
-                  size='sm'
-                  className={`${app.connected ? 'border border-blue-300 bg-blue-50 hover:bg-blue-100 dark:border-blue-700 dark:bg-blue-950 dark:hover:bg-blue-900' : ''}`}
-                >
-                  {app.connected ? 'Connected' : 'Connect'}
-                </Button>
-              </div>
-              <div>
-                <h2 className='mb-1 font-semibold'>{app.name}</h2>
-                <p className='line-clamp-2 text-gray-500'>{app.desc}</p>
-              </div>
+              {viewMode === 'grid' ? (
+                <>
+                  <div className='mb-6 flex items-center justify-between'>
+                    <div className='flex size-10 items-center justify-center rounded-full border border-border/60 bg-muted/70 p-2'>
+                      {app.logo}
+                    </div>
+                    <Button
+                      variant='outline'
+                      size='sm'
+                      className={cn(
+                        app.connected &&
+                          'border-primary/40 bg-accent text-accent-foreground hover:bg-accent/80'
+                      )}
+                    >
+                      {app.connected ? 'Connected' : 'Connect'}
+                    </Button>
+                  </div>
+                  <div>
+                    <h2 className='mb-1.5 font-semibold'>{app.name}</h2>
+                    <p className='line-clamp-2 text-sm text-muted-foreground'>
+                      {app.desc}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className='flex min-w-0 items-center gap-3.5'>
+                    <div className='flex size-10 shrink-0 items-center justify-center rounded-full border border-border/60 bg-muted/70 p-2'>
+                      {app.logo}
+                    </div>
+                    <div className='min-w-0'>
+                      <h2 className='font-semibold'>{app.name}</h2>
+                      <p className='truncate text-sm text-muted-foreground'>
+                        {app.desc}
+                      </p>
+                    </div>
+                  </div>
+                  <Button
+                    variant='outline'
+                    size='sm'
+                    className={cn(
+                      'shrink-0',
+                      app.connected &&
+                        'border-primary/40 bg-accent text-accent-foreground hover:bg-accent/80'
+                    )}
+                  >
+                    {app.connected ? 'Connected' : 'Connect'}
+                  </Button>
+                </>
+              )}
             </li>
           ))}
         </ul>

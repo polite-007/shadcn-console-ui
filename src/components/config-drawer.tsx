@@ -1,6 +1,6 @@
 import { type SVGProps } from 'react'
 import { Root as Radio, Item } from '@radix-ui/react-radio-group'
-import { CircleCheck, RotateCcw, Settings } from 'lucide-react'
+import { Check, CircleCheck, Palette, RotateCcw } from 'lucide-react'
 import { IconDir } from '@/assets/custom/icon-dir'
 import { IconLayoutCompact } from '@/assets/custom/icon-layout-compact'
 import { IconLayoutDefault } from '@/assets/custom/icon-layout-default'
@@ -13,8 +13,18 @@ import { IconThemeLight } from '@/assets/custom/icon-theme-light'
 import { IconThemeSystem } from '@/assets/custom/icon-theme-system'
 import { cn } from '@/lib/utils'
 import { useDirection } from '@/context/direction-provider'
-import { type Collapsible, useLayout } from '@/context/layout-provider'
-import { useTheme } from '@/context/theme-provider'
+import { useOptionalFont } from '@/context/font-provider'
+import {
+  type Collapsible,
+  type ContentWidth,
+  useLayout,
+} from '@/context/layout-provider'
+import {
+  type ColorPreset,
+  type DensityOption,
+  type RadiusOption,
+  useTheme,
+} from '@/context/theme-provider'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -30,13 +40,18 @@ import { useSidebar } from './ui/sidebar'
 export function ConfigDrawer() {
   const { setOpen } = useSidebar()
   const { resetDir } = useDirection()
-  const { resetTheme } = useTheme()
+  const { resetTheme, resetColorPreset, resetRadius, resetDensity } = useTheme()
   const { resetLayout } = useLayout()
+  const fontContext = useOptionalFont()
 
   const handleReset = () => {
     setOpen(true)
     resetDir()
     resetTheme()
+    resetColorPreset()
+    resetRadius()
+    resetDensity()
+    fontContext?.resetFont()
     resetLayout()
   }
 
@@ -47,29 +62,38 @@ export function ConfigDrawer() {
           size='icon'
           variant='ghost'
           aria-label='Open theme settings'
-          className='rounded-full'
+          className='size-8 rounded-full text-muted-foreground hover:text-foreground'
         >
-          <Settings aria-hidden='true' />
+          <Palette className='size-4' aria-hidden='true' />
         </Button>
       </SheetTrigger>
-      <SheetContent className='flex flex-col'>
-        <SheetHeader className='pb-0 text-start'>
-          <SheetTitle>Theme Settings</SheetTitle>
+      <SheetContent className='flex flex-col gap-0 border-border/80 bg-card/95 p-0 backdrop-blur-xl sm:max-w-[400px]'>
+        <SheetHeader className='border-b border-border/60 px-5 py-4 text-start'>
+          <SheetTitle className='text-base font-semibold'>
+            Theme Settings
+          </SheetTitle>
           <SheetDescription>
             Adjust the appearance and layout to suit your preferences.
           </SheetDescription>
         </SheetHeader>
-        <div className='space-y-6 overflow-y-auto px-4'>
+        <div className='flex-1 space-y-6 overflow-y-auto px-5 py-5'>
           <ThemeConfig />
+          <ColorPresetConfig />
+          {fontContext && <FontConfig />}
+          <RadiusConfig />
+          <DensityConfig />
           <SidebarConfig />
           <LayoutConfig />
+          <ContentWidthConfig />
           <DirConfig />
         </div>
-        <SheetFooter className='gap-2'>
+        <SheetFooter className='flex-row justify-end border-t border-border/60 px-5 py-3.5'>
           <Button
-            variant='destructive'
+            variant='ghost'
+            size='sm'
             onClick={handleReset}
             aria-label='Reset all settings to default values'
+            className='rounded-control border border-destructive/30 bg-destructive/15 px-4 text-destructive hover:bg-destructive/25 hover:text-destructive'
           >
             Reset
           </Button>
@@ -137,8 +161,8 @@ function RadioGroupItem({
     >
       <div
         className={cn(
-          'relative rounded-[6px] ring-[1px] ring-border',
-          'group-data-[state=checked]:shadow-2xl group-data-[state=checked]:ring-primary',
+          'relative overflow-visible rounded-lg bg-muted/40 ring-1 ring-border',
+          'group-data-[state=checked]:ring-2 group-data-[state=checked]:ring-primary',
           'group-focus-visible:ring-2'
         )}
         role='img'
@@ -147,14 +171,15 @@ function RadioGroupItem({
       >
         <CircleCheck
           className={cn(
-            'size-6 fill-primary stroke-white',
+            'size-5 fill-primary stroke-white',
             'group-data-[state=unchecked]:hidden',
-            'absolute top-0 right-0 translate-x-1/2 -translate-y-1/2'
+            'absolute top-0 right-0 z-10 translate-x-1/3 -translate-y-1/3'
           )}
           aria-hidden='true'
         />
         <item.icon
           className={cn(
+            'rounded-[inherit]',
             !isTheme &&
               'fill-primary stroke-primary group-data-[state=unchecked]:fill-muted-foreground group-data-[state=unchecked]:stroke-muted-foreground'
           )}
@@ -162,13 +187,310 @@ function RadioGroupItem({
         />
       </div>
       <div
-        className='mt-1 text-xs'
+        className='mt-1.5 text-start text-xs text-muted-foreground group-data-[state=checked]:font-medium group-data-[state=checked]:text-foreground'
         id={`${item.value}-description`}
         aria-live='polite'
       >
         {item.label}
       </div>
     </Item>
+  )
+}
+
+const COLOR_PRESET_ITEMS: {
+  value: ColorPreset
+  label: string
+  swatch: string
+}[] = [
+  {
+    value: 'default',
+    label: 'Default',
+    swatch:
+      'linear-gradient(135deg, #f59e0b 0%, #34d399 42%, #3b82f6 78%, #6366f1 100%)',
+  },
+  {
+    value: 'anthropic',
+    label: 'Anthropic',
+    swatch: 'linear-gradient(135deg, #f4ece1 0%, #e7a482 55%, #d97757 100%)',
+  },
+  {
+    value: 'simple-large',
+    label: 'High Contrast',
+    swatch: 'linear-gradient(135deg, #1f1f1f 0%, #737373 55%, #f4f4f5 100%)',
+  },
+  {
+    value: 'midnight',
+    label: 'Midnight',
+    swatch: 'linear-gradient(135deg, #5d7b6f 0%, #7c6f9c 58%, #9f799e 100%)',
+  },
+  {
+    value: 'rose',
+    label: 'Rose Garden',
+    swatch: 'linear-gradient(135deg, #e13b6e 0%, #f06d93 65%, #f69bb5 100%)',
+  },
+  {
+    value: 'lake',
+    label: 'Lake',
+    swatch: 'linear-gradient(135deg, #34d399 0%, #2eb595 58%, #258d91 100%)',
+  },
+  {
+    value: 'sunset',
+    label: 'Sunset',
+    swatch: 'linear-gradient(135deg, #d95d39 0%, #ea8253 60%, #f2a472 100%)',
+  },
+  {
+    value: 'forest',
+    label: 'Forest',
+    swatch: 'linear-gradient(135deg, #2b6f63 0%, #448c86 58%, #5b879e 100%)',
+  },
+  {
+    value: 'ocean',
+    label: 'Ocean',
+    swatch: 'linear-gradient(135deg, #2f5cf0 0%, #5570ee 58%, #7776e8 100%)',
+  },
+  {
+    value: 'lavender',
+    label: 'Lavender',
+    swatch: 'linear-gradient(135deg, #7c67d9 0%, #9b92df 55%, #b4cfc9 100%)',
+  },
+]
+
+function ColorPresetConfig() {
+  const { defaultColorPreset, colorPreset, setColorPreset, resetColorPreset } =
+    useTheme()
+  return (
+    <div>
+      <SectionTitle
+        title='Color Preset'
+        showReset={colorPreset !== defaultColorPreset}
+        onReset={resetColorPreset}
+        resetAriaLabel='Reset color preset to default'
+      />
+      <Radio
+        value={colorPreset}
+        onValueChange={(v) => setColorPreset(v as ColorPreset)}
+        className='grid grid-cols-4 gap-3'
+        aria-label='Select color preset'
+      >
+        {COLOR_PRESET_ITEMS.map((item) => (
+          <Item
+            key={item.value}
+            value={item.value}
+            aria-label={`Color preset ${item.label}`}
+            className='group flex flex-col items-center gap-1.5 outline-none'
+          >
+            <div
+              className={cn(
+                'relative h-11 w-full rounded-lg ring-1 ring-border transition-all',
+                'group-hover:scale-[1.02] group-data-[state=checked]:ring-2 group-data-[state=checked]:ring-primary',
+                'group-focus-visible:ring-2'
+              )}
+              style={{ background: item.swatch }}
+            >
+              <span
+                className={cn(
+                  'absolute -top-1.5 -right-1.5 hidden size-4.5 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm',
+                  'group-data-[state=checked]:flex'
+                )}
+              >
+                <Check className='size-3 stroke-[3]' />
+              </span>
+            </div>
+            <span className='w-full truncate text-center text-[11px] text-muted-foreground group-data-[state=checked]:font-medium group-data-[state=checked]:text-foreground'>
+              {item.label}
+            </span>
+          </Item>
+        ))}
+      </Radio>
+    </div>
+  )
+}
+
+function FontConfig() {
+  const fontContext = useOptionalFont()
+  if (!fontContext) return null
+  const { font, defaultFont, setFont, resetFont } = fontContext
+
+  const currentGroup =
+    font === 'serif' ? 'serif' : font === 'manrope' ? 'manrope' : 'inter'
+
+  const options = [
+    { value: 'inter', label: 'Auto', sampleClass: 'font-inter' },
+    { value: 'manrope', label: 'Sans', sampleClass: 'font-manrope' },
+    { value: 'serif', label: 'Serif', sampleClass: 'font-serif' },
+  ] as const
+
+  return (
+    <div>
+      <SectionTitle
+        title='Font'
+        showReset={font !== defaultFont}
+        onReset={resetFont}
+        resetAriaLabel='Reset font to default'
+      />
+      <Radio
+        value={currentGroup}
+        onValueChange={(v) => setFont(v as 'inter' | 'manrope' | 'serif')}
+        className='grid grid-cols-3 gap-3'
+        aria-label='Select body font'
+      >
+        {options.map((item) => (
+          <Item
+            key={item.value}
+            value={item.value}
+            aria-label={`Font ${item.label}`}
+            className='group flex flex-col items-center gap-1.5 outline-none'
+          >
+            <div
+              className={cn(
+                'relative flex h-12 w-full items-center justify-center rounded-lg border border-border bg-muted/35 text-base font-medium text-foreground transition-all',
+                'group-hover:bg-muted/60 group-data-[state=checked]:border-primary group-data-[state=checked]:bg-accent/50',
+                item.sampleClass
+              )}
+            >
+              <span
+                className={cn(
+                  'absolute -top-1.5 -right-1.5 hidden size-4.5 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm',
+                  'group-data-[state=checked]:flex'
+                )}
+              >
+                <Check className='size-3 stroke-[3]' />
+              </span>
+              Aa
+            </div>
+            <span className='text-xs text-muted-foreground group-data-[state=checked]:font-medium group-data-[state=checked]:text-foreground'>
+              {item.label}
+            </span>
+          </Item>
+        ))}
+      </Radio>
+    </div>
+  )
+}
+
+function RadiusConfig() {
+  const { defaultRadius, radius, setRadius, resetRadius } = useTheme()
+  const options: { value: RadiusOption; label: string }[] = [
+    { value: 'auto', label: 'Auto' },
+    { value: '0', label: '0' },
+    { value: '0.3', label: '0.3' },
+    { value: '0.5', label: '0.5' },
+    { value: '0.75', label: '0.75' },
+    { value: '1.0', label: '1.0' },
+  ]
+
+  return (
+    <div>
+      <SectionTitle
+        title='Radius'
+        showReset={radius !== defaultRadius}
+        onReset={resetRadius}
+        resetAriaLabel='Reset radius to default'
+      />
+      <Radio
+        value={radius}
+        onValueChange={(v) => setRadius(v as RadiusOption)}
+        className='grid grid-cols-6 gap-1.5'
+        aria-label='Select border radius'
+      >
+        {options.map((item) => (
+          <Item
+            key={item.value}
+            value={item.value}
+            aria-label={`Radius ${item.label}`}
+            className={cn(
+              'flex h-8 items-center justify-center rounded-control border border-border bg-muted/35 font-mono text-xs text-muted-foreground transition-all outline-none',
+              'hover:bg-muted/70 hover:text-foreground',
+              'data-[state=checked]:border-primary data-[state=checked]:bg-accent data-[state=checked]:font-medium data-[state=checked]:text-accent-foreground'
+            )}
+          >
+            {item.label}
+          </Item>
+        ))}
+      </Radio>
+    </div>
+  )
+}
+
+function DensityConfig() {
+  const { defaultDensity, density, setDensity, resetDensity } = useTheme()
+  const options: { value: DensityOption; label: string }[] = [
+    { value: 'compact', label: 'Compact' },
+    { value: 'default', label: 'Default' },
+    { value: 'comfortable', label: 'Relaxed' },
+    { value: 'large', label: 'Large' },
+  ]
+
+  return (
+    <div>
+      <SectionTitle
+        title='Density'
+        showReset={density !== defaultDensity}
+        onReset={resetDensity}
+        resetAriaLabel='Reset interface density to default'
+      />
+      <Radio
+        value={density}
+        onValueChange={(v) => setDensity(v as DensityOption)}
+        className='grid grid-cols-4 gap-1.5'
+        aria-label='Select interface density'
+      >
+        {options.map((item) => (
+          <Item
+            key={item.value}
+            value={item.value}
+            aria-label={`Density ${item.label}`}
+            className={cn(
+              'flex h-8 items-center justify-center rounded-control border border-border bg-muted/35 text-xs text-muted-foreground transition-all outline-none',
+              'hover:bg-muted/70 hover:text-foreground',
+              'data-[state=checked]:border-primary data-[state=checked]:bg-accent data-[state=checked]:font-medium data-[state=checked]:text-accent-foreground'
+            )}
+          >
+            {item.label}
+          </Item>
+        ))}
+      </Radio>
+    </div>
+  )
+}
+
+function ContentWidthConfig() {
+  const { defaultContentWidth, contentWidth, setContentWidth } = useLayout()
+  const options: { value: ContentWidth; label: string }[] = [
+    { value: 'full', label: 'Full Width' },
+    { value: 'centered', label: 'Centered' },
+  ]
+
+  return (
+    <div className='max-md:hidden'>
+      <SectionTitle
+        title='Content Width'
+        showReset={contentWidth !== defaultContentWidth}
+        onReset={() => setContentWidth(defaultContentWidth)}
+        resetAriaLabel='Reset content width to default'
+      />
+      <Radio
+        value={contentWidth}
+        onValueChange={(v) => setContentWidth(v as ContentWidth)}
+        className='grid grid-cols-2 gap-2'
+        aria-label='Select content width'
+      >
+        {options.map((item) => (
+          <Item
+            key={item.value}
+            value={item.value}
+            aria-label={`Content width ${item.label}`}
+            className={cn(
+              'flex h-9 items-center justify-center rounded-control border border-border bg-muted/35 text-xs text-muted-foreground transition-all outline-none',
+              'hover:bg-muted/70 hover:text-foreground',
+              'data-[state=checked]:border-primary data-[state=checked]:bg-accent data-[state=checked]:font-medium data-[state=checked]:text-accent-foreground'
+            )}
+          >
+            {item.label}
+          </Item>
+        ))}
+      </Radio>
+    </div>
   )
 }
 
