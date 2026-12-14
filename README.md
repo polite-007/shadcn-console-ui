@@ -44,10 +44,17 @@ pnpm dev
 
 ## Syncing Upstream Updates
 
-This repository keeps the original git history from `satnaing/shadcn-admin` so upstream improvements can be merged cleanly:
+This repository keeps the original git history from `satnaing/shadcn-admin` so upstream improvements can be merged cleanly. The easiest way is the bundled Makefile:
 
 ```bash
-git remote add upstream https://github.com/satnaing/shadcn-admin.git
+make update   # ensures the upstream remote, fetches, and merges upstream/main
+make push     # pushes the current branch to origin
+```
+
+Or do it manually:
+
+```bash
+git remote add upstream https://github.com/satnaing/shadcn-admin.git  # once
 git fetch upstream
 git merge upstream/main
 ```
