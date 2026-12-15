@@ -8,6 +8,7 @@ Based on [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin), rest
 
 ## Highlights
 
+- **Bilingual UI (English / 简体中文)**: A language switcher in the header (and on auth screens) toggles the entire app instantly, persisted via cookie and synced to `<html lang>`. Covers navigation, dashboard, tables, dialogs, forms, validation messages, settings, and error pages.
 - **Neutral Charcoal & Crisp Light Themes**: Zero-cast matte dark charcoal palette (`#1c1c1c` canvas, `#252525` cards, subtle `1px` translucent borders) paired with a clean neutral light mode.
 - **Multi-Dimensional Theme Customizer**:
   - Theme mode (`System`, `Light`, `Dark`)
