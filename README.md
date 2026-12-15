@@ -4,6 +4,8 @@ A modern developer-console styled admin dashboard built with React, Vite, Tailwi
 
 Based on [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin), restyled with a neutral matte charcoal dark theme, pill-shaped controls, frameless auth screens, unified dashboard panels, and an expanded multi-dimensional theme customizer.
 
+![Shadcn Console UI dashboard](docs/screenshots/dashboard-overview-dark.png)
+
 ## Highlights
 
 - **Neutral Charcoal & Crisp Light Themes**: Zero-cast matte dark charcoal palette (`#1c1c1c` canvas, `#252525` cards, subtle `1px` translucent borders) paired with a clean neutral light mode.
@@ -21,6 +23,22 @@ Based on [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin), rest
   - Data tables with rounded filter bar cards, circular checkboxes, translucent status pills, and circular pagination
   - App Integrations with Grid/List view toggle
   - Global `⌘K` command palette, responsive layout, and full accessibility support
+
+## Screenshots
+
+Shown with the built-in **Anthropic** color preset, one of the 10 available presets.
+
+|                               Analytics                               |                            Theme Customizer                            |
+| :-------------------------------------------------------------------: | :--------------------------------------------------------------------: |
+| ![Analytics dashboard](docs/screenshots/dashboard-analytics-dark.png) | ![Theme customizer drawer](docs/screenshots/theme-customizer-dark.png) |
+
+|                        Users                         |                     App Integrations                     |
+| :--------------------------------------------------: | :------------------------------------------------------: |
+| ![Users data table](docs/screenshots/users-dark.png) | ![App integrations grid](docs/screenshots/apps-dark.png) |
+
+|                      Sign In                       |                                Light Mode                                 |
+| :------------------------------------------------: | :-----------------------------------------------------------------------: |
+| ![Sign in page](docs/screenshots/sign-in-dark.png) | ![Dashboard in light mode](docs/screenshots/dashboard-overview-light.png) |
 
 ## Tech Stack
 
