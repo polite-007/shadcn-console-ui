@@ -1,7 +1,10 @@
+import { useMemo } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { type Dictionary } from '@/i18n/en'
 import { showSubmittedData } from '@/lib/show-submitted-data'
+import { useT } from '@/context/language-provider'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -31,13 +34,14 @@ type TaskMutateDrawerProps = {
   currentRow?: Task
 }
 
-const formSchema = z.object({
-  title: z.string().min(1, 'Title is required.'),
-  status: z.string().min(1, 'Please select a status.'),
-  label: z.string().min(1, 'Please select a label.'),
-  priority: z.string().min(1, 'Please choose a priority.'),
-})
-type TaskForm = z.infer<typeof formSchema>
+const createFormSchema = (t: Dictionary) =>
+  z.object({
+    title: z.string().min(1, t.tasks.titleRequired),
+    status: z.string().min(1, t.tasks.statusRequired),
+    label: z.string().min(1, t.tasks.labelRequired),
+    priority: z.string().min(1, t.tasks.priorityRequired),
+  })
+type TaskForm = z.infer<ReturnType<typeof createFormSchema>>
 
 export function TasksMutateDrawer({
   open,
@@ -45,6 +49,8 @@ export function TasksMutateDrawer({
   currentRow,
 }: TaskMutateDrawerProps) {
   const isUpdate = !!currentRow
+  const t = useT()
+  const formSchema = useMemo(() => createFormSchema(t), [t])
 
   const form = useForm<TaskForm>({
     resolver: zodResolver(formSchema),
@@ -73,12 +79,11 @@ export function TasksMutateDrawer({
     >
       <SheetContent className='flex flex-col'>
         <SheetHeader className='text-start'>
-          <SheetTitle>{isUpdate ? 'Update' : 'Create'} Task</SheetTitle>
+          <SheetTitle>
+            {isUpdate ? t.tasks.updateTask : t.tasks.createTask}
+          </SheetTitle>
           <SheetDescription>
-            {isUpdate
-              ? 'Update the task by providing necessary info.'
-              : 'Add a new task by providing necessary info.'}
-            Click save when you&apos;re done.
+            {isUpdate ? t.tasks.updateTaskDesc : t.tasks.createTaskDesc}
           </SheetDescription>
         </SheetHeader>
         <Form {...form}>
@@ -92,9 +97,9 @@ export function TasksMutateDrawer({
               name='title'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Title</FormLabel>
+                  <FormLabel>{t.tasks.titleCol}</FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder='Enter a title' />
+                    <Input {...field} placeholder={t.tasks.enterTitle} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -105,17 +110,20 @@ export function TasksMutateDrawer({
               name='status'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Status</FormLabel>
+                  <FormLabel>{t.tasks.status}</FormLabel>
                   <SelectDropdown
                     defaultValue={field.value}
                     onValueChange={field.onChange}
-                    placeholder='Select dropdown'
+                    placeholder={t.tasks.selectDropdown}
                     items={[
-                      { label: 'In Progress', value: 'in progress' },
-                      { label: 'Backlog', value: 'backlog' },
-                      { label: 'Todo', value: 'todo' },
-                      { label: 'Canceled', value: 'canceled' },
-                      { label: 'Done', value: 'done' },
+                      {
+                        label: t.tasks.statuses['in progress'],
+                        value: 'in progress',
+                      },
+                      { label: t.tasks.statuses.backlog, value: 'backlog' },
+                      { label: t.tasks.statuses.todo, value: 'todo' },
+                      { label: t.tasks.statuses.canceled, value: 'canceled' },
+                      { label: t.tasks.statuses.done, value: 'done' },
                     ]}
                   />
                   <FormMessage />
@@ -127,7 +135,7 @@ export function TasksMutateDrawer({
               name='label'
               render={({ field }) => (
                 <FormItem className='relative'>
-                  <FormLabel>Label</FormLabel>
+                  <FormLabel>{t.tasks.labelsMenu}</FormLabel>
                   <FormControl>
                     <RadioGroup
                       onValueChange={field.onChange}
@@ -139,20 +147,24 @@ export function TasksMutateDrawer({
                           <RadioGroupItem value='documentation' />
                         </FormControl>
                         <FormLabel className='font-normal'>
-                          Documentation
+                          {t.tasks.labels.documentation}
                         </FormLabel>
                       </FormItem>
                       <FormItem className='flex items-center'>
                         <FormControl>
                           <RadioGroupItem value='feature' />
                         </FormControl>
-                        <FormLabel className='font-normal'>Feature</FormLabel>
+                        <FormLabel className='font-normal'>
+                          {t.tasks.labels.feature}
+                        </FormLabel>
                       </FormItem>
                       <FormItem className='flex items-center'>
                         <FormControl>
                           <RadioGroupItem value='bug' />
                         </FormControl>
-                        <FormLabel className='font-normal'>Bug</FormLabel>
+                        <FormLabel className='font-normal'>
+                          {t.tasks.labels.bug}
+                        </FormLabel>
                       </FormItem>
                     </RadioGroup>
                   </FormControl>
@@ -165,7 +177,7 @@ export function TasksMutateDrawer({
               name='priority'
               render={({ field }) => (
                 <FormItem className='relative'>
-                  <FormLabel>Priority</FormLabel>
+                  <FormLabel>{t.tasks.priority}</FormLabel>
                   <FormControl>
                     <RadioGroup
                       onValueChange={field.onChange}
@@ -176,19 +188,25 @@ export function TasksMutateDrawer({
                         <FormControl>
                           <RadioGroupItem value='high' />
                         </FormControl>
-                        <FormLabel className='font-normal'>High</FormLabel>
+                        <FormLabel className='font-normal'>
+                          {t.tasks.priorities.high}
+                        </FormLabel>
                       </FormItem>
                       <FormItem className='flex items-center'>
                         <FormControl>
                           <RadioGroupItem value='medium' />
                         </FormControl>
-                        <FormLabel className='font-normal'>Medium</FormLabel>
+                        <FormLabel className='font-normal'>
+                          {t.tasks.priorities.medium}
+                        </FormLabel>
                       </FormItem>
                       <FormItem className='flex items-center'>
                         <FormControl>
                           <RadioGroupItem value='low' />
                         </FormControl>
-                        <FormLabel className='font-normal'>Low</FormLabel>
+                        <FormLabel className='font-normal'>
+                          {t.tasks.priorities.low}
+                        </FormLabel>
                       </FormItem>
                     </RadioGroup>
                   </FormControl>
@@ -200,10 +218,10 @@ export function TasksMutateDrawer({
         </Form>
         <SheetFooter className='gap-2'>
           <SheetClose asChild>
-            <Button variant='outline'>Close</Button>
+            <Button variant='outline'>{t.common.close}</Button>
           </SheetClose>
           <Button form='tasks-form' type='submit'>
-            Save changes
+            {t.common.saveChanges}
           </Button>
         </SheetFooter>
       </SheetContent>

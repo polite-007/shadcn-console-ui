@@ -12,6 +12,7 @@ import {
   YAxis,
 } from 'recharts'
 import { cn } from '@/lib/utils'
+import { useT } from '@/context/language-provider'
 
 const data = [
   { name: 'Jan', total: 2480 },
@@ -32,6 +33,7 @@ const totalRevenue = data.reduce((sum, item) => sum + item.total, 0)
 
 export function Overview() {
   const [chartMode, setChartMode] = useState<'bar' | 'area'>('bar')
+  const t = useT()
 
   return (
     <div className='space-y-4'>
@@ -41,16 +43,18 @@ export function Overview() {
             <Wallet className='size-4' />
           </span>
           <div className='flex items-baseline gap-2.5'>
-            <h3 className='text-base font-semibold tracking-tight'>Overview</h3>
+            <h3 className='text-base font-semibold tracking-tight'>
+              {t.dashboard.overview}
+            </h3>
             <span className='font-mono text-xs text-muted-foreground tabular-nums'>
-              Total: ${totalRevenue.toLocaleString()}
+              {t.dashboard.overviewTotal}: ${totalRevenue.toLocaleString()}
             </span>
           </div>
         </div>
 
         <div
           role='group'
-          aria-label='Chart view'
+          aria-label={t.dashboard.chartView}
           className='inline-flex items-center rounded-control border border-border/70 bg-muted/70 p-0.5'
         >
           <button
@@ -64,7 +68,7 @@ export function Overview() {
             )}
           >
             <BarChart3 className='size-3.5' />
-            Bar
+            {t.dashboard.bar}
           </button>
           <button
             type='button'
@@ -77,7 +81,7 @@ export function Overview() {
             )}
           >
             <AreaChartIcon className='size-3.5' />
-            Area
+            {t.dashboard.area}
           </button>
         </div>
       </div>
@@ -118,7 +122,7 @@ export function Overview() {
               }}
               formatter={(value) => [
                 `$${Number(value).toLocaleString()}`,
-                'Revenue',
+                t.dashboard.revenue,
               ]}
             />
             <Bar
@@ -178,7 +182,7 @@ export function Overview() {
               }}
               formatter={(value) => [
                 `$${Number(value).toLocaleString()}`,
-                'Revenue',
+                t.dashboard.revenue,
               ]}
             />
             <Area

@@ -1,7 +1,10 @@
+import { useMemo } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { type Dictionary } from '@/i18n/en'
 import { showSubmittedData } from '@/lib/show-submitted-data'
+import { useT } from '@/context/language-provider'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -14,40 +17,23 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 
-const items = [
-  {
-    id: 'recents',
-    label: 'Recents',
-  },
-  {
-    id: 'home',
-    label: 'Home',
-  },
-  {
-    id: 'applications',
-    label: 'Applications',
-  },
-  {
-    id: 'desktop',
-    label: 'Desktop',
-  },
-  {
-    id: 'downloads',
-    label: 'Downloads',
-  },
-  {
-    id: 'documents',
-    label: 'Documents',
-  },
+const itemIds = [
+  'recents',
+  'home',
+  'applications',
+  'desktop',
+  'downloads',
+  'documents',
 ] as const
 
-const displayFormSchema = z.object({
-  items: z.array(z.string()).refine((value) => value.some((item) => item), {
-    message: 'You have to select at least one item.',
-  }),
-})
+const createFormSchema = (t: Dictionary) =>
+  z.object({
+    items: z.array(z.string()).refine((value) => value.some((item) => item), {
+      message: t.settings.display.vItems,
+    }),
+  })
 
-type DisplayFormValues = z.infer<typeof displayFormSchema>
+type DisplayFormValues = z.infer<ReturnType<typeof createFormSchema>>
 
 // This can come from your database or API.
 const defaultValues: Partial<DisplayFormValues> = {
@@ -55,6 +41,12 @@ const defaultValues: Partial<DisplayFormValues> = {
 }
 
 export function DisplayForm() {
+  const t = useT()
+  const displayFormSchema = useMemo(() => createFormSchema(t), [t])
+  const items = itemIds.map((id) => ({
+    id,
+    label: t.settings.display.items[id],
+  }))
   const form = useForm<DisplayFormValues>({
     resolver: zodResolver(displayFormSchema),
     defaultValues,
@@ -72,9 +64,11 @@ export function DisplayForm() {
           render={() => (
             <FormItem>
               <div className='mb-4'>
-                <FormLabel className='text-base'>Sidebar</FormLabel>
+                <FormLabel className='text-base'>
+                  {t.settings.display.sidebar}
+                </FormLabel>
                 <FormDescription>
-                  Select the items you want to display in the sidebar.
+                  {t.settings.display.sidebarDesc}
                 </FormDescription>
               </div>
               {items.map((item) => (
@@ -114,7 +108,7 @@ export function DisplayForm() {
             </FormItem>
           )}
         />
-        <Button type='submit'>Update display</Button>
+        <Button type='submit'>{t.settings.display.updateDisplay}</Button>
       </form>
     </Form>
   )

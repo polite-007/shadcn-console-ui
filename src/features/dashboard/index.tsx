@@ -9,6 +9,7 @@ import {
   Users,
 } from 'lucide-react'
 import { Area, AreaChart, ResponsiveContainer } from 'recharts'
+import { useT } from '@/context/language-provider'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -19,6 +20,7 @@ import {
 } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ConfigDrawer } from '@/components/config-drawer'
+import { LanguageSwitch } from '@/components/language-switch'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { TopNav } from '@/components/layout/top-nav'
@@ -32,9 +34,9 @@ import { RecentSales } from './components/recent-sales'
 const sparklineMetrics = [
   {
     id: 'revenue',
-    title: 'Total Revenue',
+    titleKey: 'totalRevenue',
     value: '$45,231.89',
-    caption: '+20.1% from last month',
+    captionKey: 'revenueCaption',
     icon: DollarSign,
     iconBg: 'bg-sky-500/15 text-sky-500 dark:text-sky-400',
     stroke: '#5c9eff',
@@ -42,9 +44,9 @@ const sparklineMetrics = [
   },
   {
     id: 'subscriptions',
-    title: 'Subscriptions',
+    titleKey: 'subscriptions',
     value: '+2,350',
-    caption: '+180.1% from last month',
+    captionKey: 'subsCaption',
     icon: Users,
     iconBg: 'bg-emerald-500/15 text-emerald-500 dark:text-emerald-400',
     stroke: '#4cc98f',
@@ -52,17 +54,44 @@ const sparklineMetrics = [
   },
   {
     id: 'sales',
-    title: 'Sales',
+    titleKey: 'sales',
     value: '+12,234',
-    caption: '+19% from last month',
+    captionKey: 'salesCaption',
     icon: CreditCard,
     iconBg: 'bg-violet-500/15 text-violet-500 dark:text-violet-400',
     stroke: '#8e8cf7',
     data: [22, 15, 16, 17, 26, 30, 21, 29],
   },
-]
+] as const
 
 export function Dashboard() {
+  const t = useT()
+  const topNav = [
+    {
+      title: t.dashboard.overview,
+      href: 'dashboard/overview',
+      isActive: true,
+      disabled: false,
+    },
+    {
+      title: t.dashboard.customers,
+      href: 'dashboard/customers',
+      isActive: false,
+      disabled: true,
+    },
+    {
+      title: t.dashboard.products,
+      href: 'dashboard/products',
+      isActive: false,
+      disabled: true,
+    },
+    {
+      title: t.dashboard.settingsLink,
+      href: 'dashboard/settings',
+      isActive: false,
+      disabled: true,
+    },
+  ]
   return (
     <>
       {/* ===== Top Heading ===== */}
@@ -70,6 +99,7 @@ export function Dashboard() {
         <TopNav links={topNav} className='me-auto' />
         <Search />
         <ThemeSwitch />
+        <LanguageSwitch />
         <ConfigDrawer />
         <ProfileDropdown />
       </Header>
@@ -78,12 +108,12 @@ export function Dashboard() {
       <Main className='space-y-5'>
         <div className='flex flex-wrap items-center justify-between gap-3'>
           <h1 className='text-xl font-bold tracking-tight sm:text-2xl'>
-            Dashboard
+            {t.dashboard.title}
           </h1>
           <div className='flex items-center space-x-2'>
             <Button size='sm'>
               <Download className='size-3.5' />
-              Download
+              {t.dashboard.download}
             </Button>
           </div>
         </div>
@@ -94,13 +124,15 @@ export function Dashboard() {
         >
           <div className='w-full overflow-x-auto pb-1'>
             <TabsList>
-              <TabsTrigger value='overview'>Overview</TabsTrigger>
-              <TabsTrigger value='analytics'>Analytics</TabsTrigger>
+              <TabsTrigger value='overview'>{t.dashboard.overview}</TabsTrigger>
+              <TabsTrigger value='analytics'>
+                {t.dashboard.analytics}
+              </TabsTrigger>
               <TabsTrigger value='reports' disabled>
-                Reports
+                {t.dashboard.reports}
               </TabsTrigger>
               <TabsTrigger value='notifications' disabled>
-                Notifications
+                {t.dashboard.notifications}
               </TabsTrigger>
             </TabsList>
           </div>
@@ -111,10 +143,10 @@ export function Dashboard() {
                 <div className='p-5 sm:p-6 lg:col-span-8'>
                   <div className='mb-5'>
                     <h2 className='text-base font-semibold tracking-tight'>
-                      Usage & Revenue Overview
+                      {t.dashboard.usageTitle}
                     </h2>
                     <p className='mt-0.5 text-xs text-muted-foreground'>
-                      Monitor revenue, subscriptions, and transaction volume
+                      {t.dashboard.usageDesc}
                     </p>
                   </div>
                   <div className='grid gap-3.5 sm:grid-cols-3'>
@@ -134,14 +166,14 @@ export function Dashboard() {
                                 <Icon className='size-3.5' />
                               </span>
                               <span className='text-xs font-medium text-muted-foreground'>
-                                {metric.title}
+                                {t.dashboard[metric.titleKey]}
                               </span>
                             </div>
                             <div className='mt-3 font-mono text-2xl font-bold tracking-tight tabular-nums'>
                               {metric.value}
                             </div>
                             <p className='mt-1 text-xs text-muted-foreground'>
-                              {metric.caption}
+                              {t.dashboard[metric.captionKey]}
                             </p>
                           </div>
                           <div className='mt-3 h-11 w-full'>
@@ -197,11 +229,11 @@ export function Dashboard() {
                   <div>
                     <div className='flex items-center justify-between'>
                       <span className='text-xs font-medium text-muted-foreground'>
-                        Active Now
+                        {t.dashboard.activeNow}
                       </span>
                       <span className='inline-flex items-center gap-1.5 text-xs font-medium text-emerald-500 dark:text-emerald-400'>
                         <span className='size-1.5 rounded-full bg-emerald-500' />
-                        Healthy
+                        {t.dashboard.healthy}
                       </span>
                     </div>
                     <div className='mt-2.5 font-mono text-3xl font-bold tracking-tight tabular-nums'>
@@ -212,7 +244,7 @@ export function Dashboard() {
                       <div className='rounded-lg border border-border/70 bg-background/55 px-3 py-2.5'>
                         <div className='flex items-center gap-1.5 text-[11px] text-muted-foreground'>
                           <Activity className='size-3' />
-                          Last Hour
+                          {t.dashboard.lastHour}
                         </div>
                         <div className='mt-1 font-mono text-sm font-semibold tabular-nums'>
                           +201
@@ -221,7 +253,7 @@ export function Dashboard() {
                       <div className='rounded-lg border border-border/70 bg-background/55 px-3 py-2.5'>
                         <div className='flex items-center gap-1.5 text-[11px] text-muted-foreground'>
                           <TrendingUp className='size-3' />
-                          Success Rate
+                          {t.dashboard.successRate}
                         </div>
                         <div className='mt-1 font-mono text-sm font-semibold text-emerald-500 tabular-nums dark:text-emerald-400'>
                           99.89%
@@ -231,7 +263,7 @@ export function Dashboard() {
                   </div>
 
                   <Button className='mt-6 w-full justify-between px-4'>
-                    <span>Export Summary</span>
+                    <span>{t.dashboard.exportSummary}</span>
                     <ArrowRight className='size-4' />
                   </Button>
                 </div>
@@ -251,9 +283,11 @@ export function Dashboard() {
                       <HeartPulse className='size-4' />
                     </span>
                     <div>
-                      <CardTitle className='text-base'>Recent Sales</CardTitle>
+                      <CardTitle className='text-base'>
+                        {t.dashboard.recentSales}
+                      </CardTitle>
                       <CardDescription className='mt-0.5 text-xs'>
-                        You made 265 sales this month.
+                        {t.dashboard.recentSalesDesc}
                       </CardDescription>
                     </div>
                   </div>
@@ -272,30 +306,3 @@ export function Dashboard() {
     </>
   )
 }
-
-const topNav = [
-  {
-    title: 'Overview',
-    href: 'dashboard/overview',
-    isActive: true,
-    disabled: false,
-  },
-  {
-    title: 'Customers',
-    href: 'dashboard/customers',
-    isActive: false,
-    disabled: true,
-  },
-  {
-    title: 'Products',
-    href: 'dashboard/products',
-    isActive: false,
-    disabled: true,
-  },
-  {
-    title: 'Settings',
-    href: 'dashboard/settings',
-    isActive: false,
-    disabled: true,
-  },
-]

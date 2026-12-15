@@ -1,11 +1,13 @@
 import { Link } from '@tanstack/react-router'
 import { Logo } from '@/assets/logo'
 import { cn } from '@/lib/utils'
+import { useT } from '@/context/language-provider'
 import dashboardDark from './assets/dashboard-dark.png'
 import dashboardLight from './assets/dashboard-light.png'
 import { UserAuthForm } from './components/user-auth-form'
 
 export function SignIn2() {
+  const t = useT()
   return (
     <div className='relative grid min-h-svh bg-background lg:grid-cols-2'>
       <div className='relative flex flex-col justify-center p-6 sm:p-10'>
@@ -20,34 +22,34 @@ export function SignIn2() {
         </Link>
         <div className='mx-auto flex w-full max-w-[390px] flex-col justify-center gap-6'>
           <div className='flex flex-col space-y-2 text-start'>
-            <h1 className='text-2xl font-bold tracking-tight'>Sign in</h1>
+            <h1 className='text-2xl font-bold tracking-tight'>
+              {t.auth.signIn}
+            </h1>
             <p className='text-sm text-muted-foreground'>
-              Enter your email and password below to log into{' '}
-              <br className='max-sm:hidden' /> your account. Don't have an
-              account?{' '}
+              {t.auth.signInDesc}{' '}
               <Link
                 to='/sign-up'
                 className='font-medium text-nowrap text-foreground underline underline-offset-4 hover:text-primary'
               >
-                Sign Up
+                {t.auth.signUp}
               </Link>
             </p>
           </div>
           <UserAuthForm />
           <p className='text-center text-xs text-muted-foreground'>
-            By clicking sign in, you agree to our{' '}
+            {t.auth.agreeSignIn}{' '}
             <a
               href='/terms'
               className='underline underline-offset-4 hover:text-primary'
             >
-              Terms of Service
+              {t.auth.terms}
             </a>{' '}
-            and{' '}
+            {t.auth.and}{' '}
             <a
               href='/privacy'
               className='underline underline-offset-4 hover:text-primary'
             >
-              Privacy Policy
+              {t.auth.privacy}
             </a>
             .
           </p>

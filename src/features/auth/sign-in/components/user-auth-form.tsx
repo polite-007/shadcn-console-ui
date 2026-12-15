@@ -1,13 +1,15 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useNavigate } from '@tanstack/react-router'
+import { type Dictionary } from '@/i18n/en'
 import { Loader2, LogIn } from 'lucide-react'
 import { toast } from 'sonner'
 import { IconFacebook, IconGithub } from '@/assets/brand-icons'
 import { useAuthStore } from '@/stores/auth-store'
 import { sleep, cn } from '@/lib/utils'
+import { useT } from '@/context/language-provider'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -20,15 +22,17 @@ import {
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/password-input'
 
-const formSchema = z.object({
-  email: z.email({
-    error: (iss) => (iss.input === '' ? 'Please enter your email.' : undefined),
-  }),
-  password: z
-    .string()
-    .min(1, 'Please enter your password.')
-    .min(7, 'Password must be at least 7 characters long.'),
-})
+const createFormSchema = (t: Dictionary) =>
+  z.object({
+    email: z.email({
+      error: (iss) =>
+        iss.input === '' ? t.auth.validation.emailRequired : undefined,
+    }),
+    password: z
+      .string()
+      .min(1, t.auth.validation.passwordRequired)
+      .min(7, t.auth.validation.passwordShort),
+  })
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
   redirectTo?: string
@@ -42,6 +46,8 @@ export function UserAuthForm({
   const [isLoading, setIsLoading] = useState(false)
   const navigate = useNavigate()
   const { auth } = useAuthStore()
+  const t = useT()
+  const formSchema = useMemo(() => createFormSchema(t), [t])
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -55,7 +61,7 @@ export function UserAuthForm({
     setIsLoading(true)
 
     toast.promise(sleep(2000), {
-      loading: 'Signing in...',
+      loading: t.auth.signingIn,
       success: () => {
         setIsLoading(false)
 
@@ -75,9 +81,9 @@ export function UserAuthForm({
         const targetPath = redirectTo || '/'
         navigate({ to: targetPath, replace: true })
 
-        return `Welcome back, ${data.email}!`
+        return t.auth.welcomeBack(data.email)
       },
-      error: 'Error',
+      error: t.auth.error,
     })
   }
 
@@ -93,7 +99,7 @@ export function UserAuthForm({
           name='email'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t.auth.email}</FormLabel>
               <FormControl>
                 <Input
                   className='h-10'
@@ -110,7 +116,7 @@ export function UserAuthForm({
           name='password'
           render={({ field }) => (
             <FormItem className='relative'>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>{t.auth.password}</FormLabel>
               <FormControl>
                 <PasswordInput
                   className='[&_input]:h-10'
@@ -123,14 +129,14 @@ export function UserAuthForm({
                 to='/forgot-password'
                 className='absolute inset-e-0 -top-0.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground'
               >
-                Forgot password?
+                {t.auth.forgotLink}
               </Link>
             </FormItem>
           )}
         />
         <Button className='mt-1 h-10 w-full' disabled={isLoading}>
           {isLoading ? <Loader2 className='animate-spin' /> : <LogIn />}
-          Sign in
+          {t.auth.signInBtn}
         </Button>
 
         <div className='relative my-1'>
@@ -139,7 +145,7 @@ export function UserAuthForm({
           </div>
           <div className='relative flex justify-center text-xs uppercase'>
             <span className='bg-background px-2.5 text-muted-foreground'>
-              Or continue with
+              {t.auth.orContinueWith}
             </span>
           </div>
         </div>

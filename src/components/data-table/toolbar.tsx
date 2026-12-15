@@ -1,5 +1,6 @@
 import { Cross2Icon } from '@radix-ui/react-icons'
 import { type Table } from '@tanstack/react-table'
+import { useT } from '@/context/language-provider'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { DataTableFacetedFilter } from './faceted-filter'
@@ -26,6 +27,7 @@ export function DataTableToolbar<TData>({
   searchKey,
   filters = [],
 }: DataTableToolbarProps<TData>) {
+  const t = useT()
   const isFiltered =
     table.getState().columnFilters.length > 0 || table.getState().globalFilter
 
@@ -74,7 +76,7 @@ export function DataTableToolbar<TData>({
             }}
             className='h-8 px-3 text-xs text-muted-foreground hover:text-foreground'
           >
-            Reset
+            {t.common.reset}
             <Cross2Icon className='ms-1.5 size-3.5' />
           </Button>
         )}

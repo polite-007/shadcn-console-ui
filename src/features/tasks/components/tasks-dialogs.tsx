@@ -1,4 +1,5 @@
 import { showSubmittedData } from '@/lib/show-submitted-data'
+import { useT } from '@/context/language-provider'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { TasksImportDialog } from './tasks-import-dialog'
 import { TasksMutateDrawer } from './tasks-mutate-drawer'
@@ -6,6 +7,7 @@ import { useTasks } from './tasks-provider'
 
 export function TasksDialogs() {
   const { open, setOpen, currentRow, setCurrentRow } = useTasks()
+  const t = useT()
   return (
     <>
       <TasksMutateDrawer
@@ -49,21 +51,17 @@ export function TasksDialogs() {
               setTimeout(() => {
                 setCurrentRow(null)
               }, 500)
-              showSubmittedData(
-                currentRow,
-                'The following task has been deleted:'
-              )
+              showSubmittedData(currentRow, t.tasks.taskDeletedToast)
             }}
             className='max-w-md'
-            title={`Delete this task: ${currentRow.id} ?`}
+            title={t.tasks.deleteTaskTitle(currentRow.id)}
             desc={
               <>
-                You are about to delete a task with the ID{' '}
-                <strong>{currentRow.id}</strong>. <br />
-                This action cannot be undone.
+                {t.tasks.deleteTaskPrefix} <strong>{currentRow.id}</strong>
+                {t.tasks.deleteTaskSuffix} <br />
               </>
             }
-            confirmText='Delete'
+            confirmText={t.common.delete}
           />
         </>
       )}

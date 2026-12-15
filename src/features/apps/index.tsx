@@ -8,6 +8,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useT } from '@/context/language-provider'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -18,6 +19,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { ConfigDrawer } from '@/components/config-drawer'
+import { LanguageSwitch } from '@/components/language-switch'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
@@ -29,12 +31,6 @@ const route = getRouteApi('/_authenticated/apps/')
 
 type AppType = 'all' | 'connected' | 'notConnected'
 
-const appText = new Map<AppType, string>([
-  ['all', 'All Apps'],
-  ['connected', 'Connected'],
-  ['notConnected', 'Not Connected'],
-])
-
 export function Apps() {
   const {
     filter = '',
@@ -42,6 +38,12 @@ export function Apps() {
     sort: initSort = 'asc',
   } = route.useSearch()
   const navigate = route.useNavigate()
+  const t = useT()
+  const appText = new Map<AppType, string>([
+    ['all', t.apps.all],
+    ['connected', t.apps.connected],
+    ['notConnected', t.apps.notConnected],
+  ])
 
   const [sort, setSort] = useState(initSort)
   const [appType, setAppType] = useState(type)
@@ -94,6 +96,7 @@ export function Apps() {
       <Header fixed>
         <Search className='me-auto' />
         <ThemeSwitch />
+        <LanguageSwitch />
         <ConfigDrawer />
         <ProfileDropdown />
       </Header>
@@ -102,16 +105,14 @@ export function Apps() {
       <Main fixed>
         <div>
           <h1 className='text-xl font-bold tracking-tight sm:text-2xl'>
-            App Integrations
+            {t.apps.title}
           </h1>
-          <p className='text-sm text-muted-foreground'>
-            Here&apos;s a list of your apps for the integration!
-          </p>
+          <p className='text-sm text-muted-foreground'>{t.apps.desc}</p>
         </div>
         <div className='my-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-border bg-card/85 p-3'>
           <div className='flex flex-1 flex-wrap items-center gap-2'>
             <Input
-              placeholder='Filter apps...'
+              placeholder={t.apps.filter}
               className='h-8 w-44 lg:w-64'
               value={searchTerm}
               onChange={handleSearch}
@@ -121,9 +122,11 @@ export function Apps() {
                 <SelectValue>{appText.get(appType)}</SelectValue>
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value='all'>All Apps</SelectItem>
-                <SelectItem value='connected'>Connected</SelectItem>
-                <SelectItem value='notConnected'>Not Connected</SelectItem>
+                <SelectItem value='all'>{t.apps.all}</SelectItem>
+                <SelectItem value='connected'>{t.apps.connected}</SelectItem>
+                <SelectItem value='notConnected'>
+                  {t.apps.notConnected}
+                </SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -139,13 +142,13 @@ export function Apps() {
                 <SelectItem value='asc'>
                   <div className='flex items-center gap-3'>
                     <ArrowUpAZ className='size-4' />
-                    <span>Ascending</span>
+                    <span>{t.apps.ascending}</span>
                   </div>
                 </SelectItem>
                 <SelectItem value='desc'>
                   <div className='flex items-center gap-3'>
                     <ArrowDownAZ className='size-4' />
-                    <span>Descending</span>
+                    <span>{t.apps.descending}</span>
                   </div>
                 </SelectItem>
               </SelectContent>
@@ -153,12 +156,12 @@ export function Apps() {
 
             <div
               role='group'
-              aria-label='Display layout'
+              aria-label={t.apps.displayLayout}
               className='inline-flex items-center rounded-control border border-border/70 bg-muted/70 p-0.5'
             >
               <button
                 type='button'
-                aria-label='Grid view'
+                aria-label={t.apps.gridView}
                 onClick={() => setViewMode('grid')}
                 className={cn(
                   'inline-flex size-7 items-center justify-center rounded-control transition-all',
@@ -171,7 +174,7 @@ export function Apps() {
               </button>
               <button
                 type='button'
-                aria-label='List view'
+                aria-label={t.apps.listView}
                 onClick={() => setViewMode('list')}
                 className={cn(
                   'inline-flex size-7 items-center justify-center rounded-control transition-all',
@@ -217,13 +220,14 @@ export function Apps() {
                           'border-primary/40 bg-accent text-accent-foreground hover:bg-accent/80'
                       )}
                     >
-                      {app.connected ? 'Connected' : 'Connect'}
+                      {app.connected ? t.apps.connectedBtn : t.apps.connect}
                     </Button>
                   </div>
                   <div>
                     <h2 className='mb-1.5 font-semibold'>{app.name}</h2>
                     <p className='line-clamp-2 text-sm text-muted-foreground'>
-                      {app.desc}
+                      {t.apps.descs[app.name as keyof typeof t.apps.descs] ??
+                        app.desc}
                     </p>
                   </div>
                 </>
@@ -236,7 +240,8 @@ export function Apps() {
                     <div className='min-w-0'>
                       <h2 className='font-semibold'>{app.name}</h2>
                       <p className='truncate text-sm text-muted-foreground'>
-                        {app.desc}
+                        {t.apps.descs[app.name as keyof typeof t.apps.descs] ??
+                          app.desc}
                       </p>
                     </div>
                   </div>
@@ -249,7 +254,7 @@ export function Apps() {
                         'border-primary/40 bg-accent text-accent-foreground hover:bg-accent/80'
                     )}
                   >
-                    {app.connected ? 'Connected' : 'Connect'}
+                    {app.connected ? t.apps.connectedBtn : t.apps.connect}
                   </Button>
                 </>
               )}

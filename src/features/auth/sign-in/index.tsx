@@ -1,23 +1,24 @@
 import { Link, useSearch } from '@tanstack/react-router'
+import { useT } from '@/context/language-provider'
 import { AuthLayout } from '../auth-layout'
 import { UserAuthForm } from './components/user-auth-form'
 
 export function SignIn() {
   const { redirect } = useSearch({ from: '/(auth)/sign-in' })
+  const t = useT()
 
   return (
     <AuthLayout>
       <div className='flex flex-col gap-6'>
         <div className='space-y-2'>
-          <h1 className='text-2xl font-bold tracking-tight'>Sign in</h1>
+          <h1 className='text-2xl font-bold tracking-tight'>{t.auth.signIn}</h1>
           <p className='text-sm text-muted-foreground'>
-            Enter your email and password below to log into your account. Don't
-            have an account?{' '}
+            {t.auth.signInDesc}{' '}
             <Link
               to='/sign-up'
               className='font-medium text-foreground underline underline-offset-4 hover:text-primary'
             >
-              Sign Up
+              {t.auth.signUp}
             </Link>
           </p>
         </div>
@@ -25,19 +26,19 @@ export function SignIn() {
         <UserAuthForm redirectTo={redirect} />
 
         <p className='text-center text-xs text-muted-foreground'>
-          By clicking sign in, you agree to our{' '}
+          {t.auth.agreeSignIn}{' '}
           <a
             href='/terms'
             className='underline underline-offset-4 hover:text-primary'
           >
-            Terms of Service
+            {t.auth.terms}
           </a>{' '}
-          and{' '}
+          {t.auth.and}{' '}
           <a
             href='/privacy'
             className='underline underline-offset-4 hover:text-primary'
           >
-            Privacy Policy
+            {t.auth.privacy}
           </a>
           .
         </p>

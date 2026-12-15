@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { Logo } from '@/assets/logo'
+import { LanguageSwitch } from '@/components/language-switch'
 
 type AuthLayoutProps = {
   children: React.ReactNode
@@ -18,6 +19,9 @@ export function AuthLayout({ children }: AuthLayoutProps) {
             Shadcn Console
           </span>
         </Link>
+        <div className='ms-auto'>
+          <LanguageSwitch />
+        </div>
       </header>
       <div className='flex flex-1 items-center justify-center px-6 pb-16'>
         <div className='w-full max-w-[390px]'>{children}</div>

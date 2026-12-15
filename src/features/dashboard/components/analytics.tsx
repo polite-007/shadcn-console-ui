@@ -1,4 +1,5 @@
 import { Activity, Gauge, MousePointerClick, Timer, Users } from 'lucide-react'
+import { useT } from '@/context/language-provider'
 import {
   Card,
   CardContent,
@@ -10,36 +11,37 @@ import { AnalyticsChart } from './analytics-chart'
 
 const analyticsMetrics = [
   {
-    title: 'Total Clicks',
+    titleKey: 'totalClicks',
     value: '1,248',
-    caption: '+12.4% vs last week',
+    captionKey: 'clicksCaption',
     icon: MousePointerClick,
     iconBg: 'bg-sky-500/15 text-sky-500 dark:text-sky-400',
   },
   {
-    title: 'Unique Visitors',
+    titleKey: 'uniqueVisitors',
     value: '832',
-    caption: '+5.8% vs last week',
+    captionKey: 'visitorsCaption',
     icon: Users,
     iconBg: 'bg-emerald-500/15 text-emerald-500 dark:text-emerald-400',
   },
   {
-    title: 'Bounce Rate',
+    titleKey: 'bounceRate',
     value: '42%',
-    caption: '-3.2% vs last week',
+    captionKey: 'bounceCaption',
     icon: Gauge,
     iconBg: 'bg-violet-500/15 text-violet-500 dark:text-violet-400',
   },
   {
-    title: 'Avg. Session',
+    titleKey: 'avgSession',
     value: '3m 24s',
-    caption: '+18s vs last week',
+    captionKey: 'sessionCaption',
     icon: Timer,
     iconBg: 'bg-amber-500/15 text-amber-500 dark:text-amber-400',
   },
-]
+] as const
 
 export function Analytics() {
+  const t = useT()
   return (
     <div className='space-y-5'>
       {/* Divided Metric Strip Card inspired by New API Analytics */}
@@ -48,7 +50,7 @@ export function Analytics() {
           {analyticsMetrics.map((metric) => {
             const Icon = metric.icon
             return (
-              <div key={metric.title} className='p-5'>
+              <div key={metric.titleKey} className='p-5'>
                 <div className='flex items-center gap-2'>
                   <span
                     className={`flex size-6 items-center justify-center rounded-full ${metric.iconBg}`}
@@ -56,14 +58,14 @@ export function Analytics() {
                     <Icon className='size-3.5' />
                   </span>
                   <span className='text-xs font-medium text-muted-foreground'>
-                    {metric.title}
+                    {t.dashboard[metric.titleKey]}
                   </span>
                 </div>
                 <div className='mt-3 font-mono text-2xl font-bold tracking-tight tabular-nums'>
                   {metric.value}
                 </div>
                 <p className='mt-1 text-xs text-muted-foreground'>
-                  {metric.caption}
+                  {t.dashboard[metric.captionKey]}
                 </p>
               </div>
             )
@@ -77,9 +79,11 @@ export function Analytics() {
             <Activity className='size-4' />
           </span>
           <div>
-            <CardTitle className='text-base'>Traffic Overview</CardTitle>
+            <CardTitle className='text-base'>
+              {t.dashboard.trafficTitle}
+            </CardTitle>
             <CardDescription className='mt-0.5 text-xs'>
-              Weekly clicks and unique visitors
+              {t.dashboard.trafficDesc}
             </CardDescription>
           </div>
         </CardHeader>
@@ -90,18 +94,18 @@ export function Analytics() {
       <div className='grid grid-cols-1 gap-5 lg:grid-cols-7'>
         <Card className='col-span-1 lg:col-span-4'>
           <CardHeader>
-            <CardTitle className='text-base'>Referrers</CardTitle>
+            <CardTitle className='text-base'>{t.dashboard.referrers}</CardTitle>
             <CardDescription className='text-xs'>
-              Top sources driving traffic
+              {t.dashboard.referrersDesc}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <SimpleBarList
               items={[
-                { name: 'Direct', value: 512 },
-                { name: 'Product Hunt', value: 238 },
-                { name: 'Twitter', value: 174 },
-                { name: 'Blog', value: 104 },
+                { name: t.dashboard.direct, value: 512 },
+                { name: t.dashboard.productHunt, value: 238 },
+                { name: t.dashboard.twitter, value: 174 },
+                { name: t.dashboard.blog, value: 104 },
               ]}
               barClass='bg-[var(--chart-1)]'
               valueFormatter={(n) => `${n}`}
@@ -110,17 +114,17 @@ export function Analytics() {
         </Card>
         <Card className='col-span-1 lg:col-span-3'>
           <CardHeader>
-            <CardTitle className='text-base'>Devices</CardTitle>
+            <CardTitle className='text-base'>{t.dashboard.devices}</CardTitle>
             <CardDescription className='text-xs'>
-              How users access your app
+              {t.dashboard.devicesDesc}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <SimpleBarList
               items={[
-                { name: 'Desktop', value: 74 },
-                { name: 'Mobile', value: 22 },
-                { name: 'Tablet', value: 4 },
+                { name: t.dashboard.desktop, value: 74 },
+                { name: t.dashboard.mobile, value: 22 },
+                { name: t.dashboard.tablet, value: 4 },
               ]}
               barClass='bg-[var(--chart-2)]'
               valueFormatter={(n) => `${n}%`}

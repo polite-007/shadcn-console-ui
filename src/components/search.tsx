@@ -1,14 +1,16 @@
 import { SearchIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useT } from '@/context/language-provider'
 import { useSearch } from '@/context/search-provider'
 import { Button } from './ui/button'
 
 export function Search({
   className = '',
-  placeholder = 'Search',
+  placeholder,
   ...props
 }: React.ComponentProps<'button'> & { placeholder?: string }) {
   const { setOpen } = useSearch()
+  const t = useT()
   return (
     <Button
       {...props}
@@ -24,7 +26,7 @@ export function Search({
         aria-hidden='true'
         className='absolute inset-s-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground'
       />
-      <span className='ms-4.5'>{placeholder}</span>
+      <span className='ms-4.5'>{placeholder ?? t.common.search}</span>
       <kbd className='pointer-events-none absolute inset-e-1.5 top-1/2 hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded-full border border-border/80 bg-background/70 px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100 select-none sm:flex'>
         <span className='text-xs'>⌘</span>K
       </kbd>

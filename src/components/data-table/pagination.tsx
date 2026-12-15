@@ -6,6 +6,7 @@ import {
 } from '@radix-ui/react-icons'
 import { type Table } from '@tanstack/react-table'
 import { cn, getPageNumbers } from '@/lib/utils'
+import { useT } from '@/context/language-provider'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -24,6 +25,7 @@ export function DataTablePagination<TData>({
   table,
   className,
 }: DataTablePaginationProps<TData>) {
+  const t = useT()
   const currentPage = table.getState().pagination.pageIndex + 1
   const totalPages = table.getPageCount()
   const totalRows = table.getFilteredRowModel().rows.length
@@ -40,17 +42,17 @@ export function DataTablePagination<TData>({
     >
       <div className='flex w-full items-center justify-between'>
         <div className='flex w-25 items-center justify-center font-mono text-xs text-muted-foreground @2xl/content:hidden'>
-          Page {currentPage} of {totalPages}
+          {t.common.pageOf(currentPage, totalPages)}
         </div>
         <div className='flex items-center gap-2.5 @max-2xl/content:flex-row-reverse'>
           <p className='hidden text-xs text-muted-foreground sm:block'>
-            Total:{' '}
+            {t.common.total}:{' '}
             <span className='font-mono font-medium text-foreground'>
               {totalRows.toLocaleString()}
             </span>
           </p>
           <p className='hidden text-xs text-muted-foreground sm:block'>
-            Rows per page
+            {t.common.rowsPerPage}
           </p>
           <Select
             value={`${table.getState().pagination.pageSize}`}
@@ -74,7 +76,7 @@ export function DataTablePagination<TData>({
 
       <div className='flex items-center sm:space-x-4 lg:space-x-6'>
         <div className='flex w-24 items-center justify-center font-mono text-xs text-muted-foreground @max-3xl/content:hidden'>
-          Page {currentPage} of {totalPages}
+          {t.common.pageOf(currentPage, totalPages)}
         </div>
         <div className='flex items-center gap-1.5'>
           <Button
@@ -83,7 +85,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
           >
-            <span className='sr-only'>Go to first page</span>
+            <span className='sr-only'>{t.table.goToFirst}</span>
             <DoubleArrowLeftIcon className='size-3.5' />
           </Button>
           <Button
@@ -92,7 +94,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            <span className='sr-only'>Go to previous page</span>
+            <span className='sr-only'>{t.table.goToPrevious}</span>
             <ChevronLeftIcon className='size-3.5' />
           </Button>
 
@@ -107,7 +109,9 @@ export function DataTablePagination<TData>({
                   className='size-8 rounded-full p-0 font-mono text-xs'
                   onClick={() => table.setPageIndex((pageNumber as number) - 1)}
                 >
-                  <span className='sr-only'>Go to page {pageNumber}</span>
+                  <span className='sr-only'>
+                    {t.table.goToPage(Number(pageNumber))}
+                  </span>
                   {pageNumber}
                 </Button>
               )}
@@ -120,7 +124,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            <span className='sr-only'>Go to next page</span>
+            <span className='sr-only'>{t.table.goToNext}</span>
             <ChevronRightIcon className='size-3.5' />
           </Button>
           <Button
@@ -129,7 +133,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.setPageIndex(table.getPageCount() - 1)}
             disabled={!table.getCanNextPage()}
           >
-            <span className='sr-only'>Go to last page</span>
+            <span className='sr-only'>{t.table.goToLast}</span>
             <DoubleArrowRightIcon className='size-3.5' />
           </Button>
         </div>

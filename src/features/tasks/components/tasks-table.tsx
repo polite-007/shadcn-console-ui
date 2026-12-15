@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { getRouteApi } from '@tanstack/react-router'
 import {
   type SortingState,
@@ -13,6 +13,7 @@ import {
   useReactTable,
 } from '@tanstack/react-table'
 import { cn } from '@/lib/utils'
+import { useT } from '@/context/language-provider'
 import { useTableUrlState } from '@/hooks/use-table-url-state'
 import {
   Table,
@@ -26,7 +27,7 @@ import { DataTablePagination, DataTableToolbar } from '@/components/data-table'
 import { priorities, statuses } from '../data/data'
 import { type Task } from '../data/schema'
 import { DataTableBulkActions } from './data-table-bulk-actions'
-import { tasksColumns as columns } from './tasks-columns'
+import { getTasksColumns } from './tasks-columns'
 
 const route = getRouteApi('/_authenticated/tasks/')
 
@@ -35,6 +36,8 @@ type DataTableProps = {
 }
 
 export function TasksTable({ data }: DataTableProps) {
+  const t = useT()
+  const columns = useMemo(() => getTasksColumns(t), [t])
   // Local UI-only states
   const [rowSelection, setRowSelection] = useState({})
   const [sorting, setSorting] = useState<SortingState>([])
@@ -113,17 +116,25 @@ export function TasksTable({ data }: DataTableProps) {
     >
       <DataTableToolbar
         table={table}
-        searchPlaceholder='Filter by title or ID...'
+        searchPlaceholder={t.tasks.filter}
         filters={[
           {
             columnId: 'status',
-            title: 'Status',
-            options: statuses,
+            title: t.tasks.status,
+            options: statuses.map(({ value, icon }) => ({
+              value,
+              label: t.tasks.statuses[value],
+              icon,
+            })),
           },
           {
             columnId: 'priority',
-            title: 'Priority',
-            options: priorities,
+            title: t.tasks.priority,
+            options: priorities.map(({ value, icon }) => ({
+              value,
+              label: t.tasks.priorities[value],
+              icon,
+            })),
           },
         ]}
       />

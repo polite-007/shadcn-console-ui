@@ -1,7 +1,10 @@
+import { useMemo } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { type Dictionary } from '@/i18n/en'
 import { showSubmittedData } from '@/lib/show-submitted-data'
+import { useT } from '@/context/language-provider'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -22,17 +25,18 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 
-const formSchema = z.object({
-  file: z
-    .instanceof(FileList)
-    .refine((files) => files.length > 0, {
-      message: 'Please upload a file.',
-    })
-    .refine(
-      (files) => ['text/csv'].includes(files?.[0]?.type),
-      'Please upload csv format.'
-    ),
-})
+const createFormSchema = (t: Dictionary) =>
+  z.object({
+    file: z
+      .instanceof(FileList)
+      .refine((files) => files.length > 0, {
+        message: t.tasks.uploadFile,
+      })
+      .refine(
+        (files) => ['text/csv'].includes(files?.[0]?.type),
+        t.tasks.uploadCsv
+      ),
+  })
 
 type TaskImportDialogProps = {
   open: boolean
@@ -43,6 +47,8 @@ export function TasksImportDialog({
   open,
   onOpenChange,
 }: TaskImportDialogProps) {
+  const t = useT()
+  const formSchema = useMemo(() => createFormSchema(t), [t])
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: { file: undefined },
@@ -59,7 +65,7 @@ export function TasksImportDialog({
         size: file[0].size,
         type: file[0].type,
       }
-      showSubmittedData(fileDetails, 'You have imported the following file:')
+      showSubmittedData(fileDetails, t.tasks.importToast)
     }
     onOpenChange(false)
   }
@@ -74,10 +80,8 @@ export function TasksImportDialog({
     >
       <DialogContent className='gap-2 sm:max-w-sm'>
         <DialogHeader className='text-start'>
-          <DialogTitle>Import Tasks</DialogTitle>
-          <DialogDescription>
-            Import tasks quickly from a CSV file.
-          </DialogDescription>
+          <DialogTitle>{t.tasks.importTasks}</DialogTitle>
+          <DialogDescription>{t.tasks.importDesc}</DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form id='task-import-form' onSubmit={form.handleSubmit(onSubmit)}>
@@ -86,7 +90,7 @@ export function TasksImportDialog({
               name='file'
               render={() => (
                 <FormItem className='my-2'>
-                  <FormLabel>File</FormLabel>
+                  <FormLabel>{t.tasks.file}</FormLabel>
                   <FormControl>
                     <Input
                       type='file'
@@ -103,10 +107,10 @@ export function TasksImportDialog({
         </Form>
         <DialogFooter className='gap-2'>
           <DialogClose asChild>
-            <Button variant='outline'>Close</Button>
+            <Button variant='outline'>{t.common.close}</Button>
           </DialogClose>
           <Button type='submit' form='task-import-form'>
-            Import
+            {t.tasks.import}
           </Button>
         </DialogFooter>
       </DialogContent>

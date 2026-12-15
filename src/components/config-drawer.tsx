@@ -14,6 +14,7 @@ import { IconThemeSystem } from '@/assets/custom/icon-theme-system'
 import { cn } from '@/lib/utils'
 import { useDirection } from '@/context/direction-provider'
 import { useOptionalFont } from '@/context/font-provider'
+import { useT } from '@/context/language-provider'
 import {
   type Collapsible,
   type ContentWidth,
@@ -43,6 +44,7 @@ export function ConfigDrawer() {
   const { resetTheme, resetColorPreset, resetRadius, resetDensity } = useTheme()
   const { resetLayout } = useLayout()
   const fontContext = useOptionalFont()
+  const t = useT()
 
   const handleReset = () => {
     setOpen(true)
@@ -70,11 +72,9 @@ export function ConfigDrawer() {
       <SheetContent className='flex flex-col gap-0 border-border/80 bg-card/95 p-0 backdrop-blur-xl sm:max-w-[400px]'>
         <SheetHeader className='border-b border-border/60 px-5 py-4 text-start'>
           <SheetTitle className='text-base font-semibold'>
-            Theme Settings
+            {t.config.title}
           </SheetTitle>
-          <SheetDescription>
-            Adjust the appearance and layout to suit your preferences.
-          </SheetDescription>
+          <SheetDescription>{t.config.desc}</SheetDescription>
         </SheetHeader>
         <div className='flex-1 space-y-6 overflow-y-auto px-5 py-5'>
           <ThemeConfig />
@@ -92,10 +92,10 @@ export function ConfigDrawer() {
             variant='ghost'
             size='sm'
             onClick={handleReset}
-            aria-label='Reset all settings to default values'
+            aria-label={t.config.resetAll}
             className='rounded-control border border-destructive/30 bg-destructive/15 px-4 text-destructive hover:bg-destructive/25 hover:text-destructive'
           >
-            Reset
+            {t.config.reset}
           </Button>
         </SheetFooter>
       </SheetContent>
@@ -152,11 +152,12 @@ function RadioGroupItem({
   }
   isTheme?: boolean
 }) {
+  const t = useT()
   return (
     <Item
       value={item.value}
       className={cn('group outline-none', 'transition duration-200 ease-in')}
-      aria-label={`Select ${item.label.toLowerCase()}`}
+      aria-label={t.config.selectItem(item.label)}
       aria-describedby={`${item.value}-description`}
     >
       <div
@@ -199,58 +200,47 @@ function RadioGroupItem({
 
 const COLOR_PRESET_ITEMS: {
   value: ColorPreset
-  label: string
   swatch: string
 }[] = [
   {
     value: 'default',
-    label: 'Default',
     swatch:
       'linear-gradient(135deg, #f59e0b 0%, #34d399 42%, #3b82f6 78%, #6366f1 100%)',
   },
   {
     value: 'anthropic',
-    label: 'Anthropic',
     swatch: 'linear-gradient(135deg, #f4ece1 0%, #e7a482 55%, #d97757 100%)',
   },
   {
     value: 'simple-large',
-    label: 'High Contrast',
     swatch: 'linear-gradient(135deg, #1f1f1f 0%, #737373 55%, #f4f4f5 100%)',
   },
   {
     value: 'midnight',
-    label: 'Midnight',
     swatch: 'linear-gradient(135deg, #5d7b6f 0%, #7c6f9c 58%, #9f799e 100%)',
   },
   {
     value: 'rose',
-    label: 'Rose Garden',
     swatch: 'linear-gradient(135deg, #e13b6e 0%, #f06d93 65%, #f69bb5 100%)',
   },
   {
     value: 'lake',
-    label: 'Lake',
     swatch: 'linear-gradient(135deg, #34d399 0%, #2eb595 58%, #258d91 100%)',
   },
   {
     value: 'sunset',
-    label: 'Sunset',
     swatch: 'linear-gradient(135deg, #d95d39 0%, #ea8253 60%, #f2a472 100%)',
   },
   {
     value: 'forest',
-    label: 'Forest',
     swatch: 'linear-gradient(135deg, #2b6f63 0%, #448c86 58%, #5b879e 100%)',
   },
   {
     value: 'ocean',
-    label: 'Ocean',
     swatch: 'linear-gradient(135deg, #2f5cf0 0%, #5570ee 58%, #7776e8 100%)',
   },
   {
     value: 'lavender',
-    label: 'Lavender',
     swatch: 'linear-gradient(135deg, #7c67d9 0%, #9b92df 55%, #b4cfc9 100%)',
   },
 ]
@@ -258,49 +248,53 @@ const COLOR_PRESET_ITEMS: {
 function ColorPresetConfig() {
   const { defaultColorPreset, colorPreset, setColorPreset, resetColorPreset } =
     useTheme()
+  const t = useT()
   return (
     <div>
       <SectionTitle
-        title='Color Preset'
+        title={t.config.colorPreset}
         showReset={colorPreset !== defaultColorPreset}
         onReset={resetColorPreset}
-        resetAriaLabel='Reset color preset to default'
+        resetAriaLabel={t.config.resetColorPreset}
       />
       <Radio
         value={colorPreset}
         onValueChange={(v) => setColorPreset(v as ColorPreset)}
         className='grid grid-cols-4 gap-3'
-        aria-label='Select color preset'
+        aria-label={t.config.selectPreset}
       >
-        {COLOR_PRESET_ITEMS.map((item) => (
-          <Item
-            key={item.value}
-            value={item.value}
-            aria-label={`Color preset ${item.label}`}
-            className='group flex flex-col items-center gap-1.5 outline-none'
-          >
-            <div
-              className={cn(
-                'relative h-11 w-full rounded-lg ring-1 ring-border transition-all',
-                'group-hover:scale-[1.02] group-data-[state=checked]:ring-2 group-data-[state=checked]:ring-primary',
-                'group-focus-visible:ring-2'
-              )}
-              style={{ background: item.swatch }}
+        {COLOR_PRESET_ITEMS.map((item) => {
+          const label = t.config.presets[item.value]
+          return (
+            <Item
+              key={item.value}
+              value={item.value}
+              aria-label={t.config.presetAria(label)}
+              className='group flex flex-col items-center gap-1.5 outline-none'
             >
-              <span
+              <div
                 className={cn(
-                  'absolute -top-1.5 -right-1.5 hidden size-4.5 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm',
-                  'group-data-[state=checked]:flex'
+                  'relative h-11 w-full rounded-lg ring-1 ring-border transition-all',
+                  'group-hover:scale-[1.02] group-data-[state=checked]:ring-2 group-data-[state=checked]:ring-primary',
+                  'group-focus-visible:ring-2'
                 )}
+                style={{ background: item.swatch }}
               >
-                <Check className='size-3 stroke-[3]' />
+                <span
+                  className={cn(
+                    'absolute -top-1.5 -right-1.5 hidden size-4.5 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm',
+                    'group-data-[state=checked]:flex'
+                  )}
+                >
+                  <Check className='size-3 stroke-[3]' />
+                </span>
+              </div>
+              <span className='w-full truncate text-center text-[11px] text-muted-foreground group-data-[state=checked]:font-medium group-data-[state=checked]:text-foreground'>
+                {label}
               </span>
-            </div>
-            <span className='w-full truncate text-center text-[11px] text-muted-foreground group-data-[state=checked]:font-medium group-data-[state=checked]:text-foreground'>
-              {item.label}
-            </span>
-          </Item>
-        ))}
+            </Item>
+          )
+        })}
       </Radio>
     </div>
   )
@@ -308,6 +302,7 @@ function ColorPresetConfig() {
 
 function FontConfig() {
   const fontContext = useOptionalFont()
+  const t = useT()
   if (!fontContext) return null
   const { font, defaultFont, setFont, resetFont } = fontContext
 
@@ -315,30 +310,34 @@ function FontConfig() {
     font === 'serif' ? 'serif' : font === 'manrope' ? 'manrope' : 'inter'
 
   const options = [
-    { value: 'inter', label: 'Auto', sampleClass: 'font-inter' },
-    { value: 'manrope', label: 'Sans', sampleClass: 'font-manrope' },
-    { value: 'serif', label: 'Serif', sampleClass: 'font-serif' },
+    { value: 'inter', label: t.config.fontAuto, sampleClass: 'font-inter' },
+    {
+      value: 'manrope',
+      label: t.config.fontSans,
+      sampleClass: 'font-manrope',
+    },
+    { value: 'serif', label: t.config.fontSerif, sampleClass: 'font-serif' },
   ] as const
 
   return (
     <div>
       <SectionTitle
-        title='Font'
+        title={t.config.font}
         showReset={font !== defaultFont}
         onReset={resetFont}
-        resetAriaLabel='Reset font to default'
+        resetAriaLabel={t.config.resetFont}
       />
       <Radio
         value={currentGroup}
         onValueChange={(v) => setFont(v as 'inter' | 'manrope' | 'serif')}
         className='grid grid-cols-3 gap-3'
-        aria-label='Select body font'
+        aria-label={t.config.selectFont}
       >
         {options.map((item) => (
           <Item
             key={item.value}
             value={item.value}
-            aria-label={`Font ${item.label}`}
+            aria-label={t.config.fontAria(item.label)}
             className='group flex flex-col items-center gap-1.5 outline-none'
           >
             <div
@@ -370,8 +369,9 @@ function FontConfig() {
 
 function RadiusConfig() {
   const { defaultRadius, radius, setRadius, resetRadius } = useTheme()
+  const t = useT()
   const options: { value: RadiusOption; label: string }[] = [
-    { value: 'auto', label: 'Auto' },
+    { value: 'auto', label: t.config.radiusAuto },
     { value: '0', label: '0' },
     { value: '0.3', label: '0.3' },
     { value: '0.5', label: '0.5' },
@@ -382,22 +382,22 @@ function RadiusConfig() {
   return (
     <div>
       <SectionTitle
-        title='Radius'
+        title={t.config.radius}
         showReset={radius !== defaultRadius}
         onReset={resetRadius}
-        resetAriaLabel='Reset radius to default'
+        resetAriaLabel={t.config.resetRadius}
       />
       <Radio
         value={radius}
         onValueChange={(v) => setRadius(v as RadiusOption)}
         className='grid grid-cols-6 gap-1.5'
-        aria-label='Select border radius'
+        aria-label={t.config.selectRadius}
       >
         {options.map((item) => (
           <Item
             key={item.value}
             value={item.value}
-            aria-label={`Radius ${item.label}`}
+            aria-label={t.config.radiusAria(item.label)}
             className={cn(
               'flex h-8 items-center justify-center rounded-control border border-border bg-muted/35 font-mono text-xs text-muted-foreground transition-all outline-none',
               'hover:bg-muted/70 hover:text-foreground',
@@ -414,32 +414,33 @@ function RadiusConfig() {
 
 function DensityConfig() {
   const { defaultDensity, density, setDensity, resetDensity } = useTheme()
+  const t = useT()
   const options: { value: DensityOption; label: string }[] = [
-    { value: 'compact', label: 'Compact' },
-    { value: 'default', label: 'Default' },
-    { value: 'comfortable', label: 'Relaxed' },
-    { value: 'large', label: 'Large' },
+    { value: 'compact', label: t.config.densityCompact },
+    { value: 'default', label: t.config.densityDefault },
+    { value: 'comfortable', label: t.config.densityRelaxed },
+    { value: 'large', label: t.config.densityLarge },
   ]
 
   return (
     <div>
       <SectionTitle
-        title='Density'
+        title={t.config.density}
         showReset={density !== defaultDensity}
         onReset={resetDensity}
-        resetAriaLabel='Reset interface density to default'
+        resetAriaLabel={t.config.resetDensity}
       />
       <Radio
         value={density}
         onValueChange={(v) => setDensity(v as DensityOption)}
         className='grid grid-cols-4 gap-1.5'
-        aria-label='Select interface density'
+        aria-label={t.config.selectDensity}
       >
         {options.map((item) => (
           <Item
             key={item.value}
             value={item.value}
-            aria-label={`Density ${item.label}`}
+            aria-label={t.config.densityAria(item.label)}
             className={cn(
               'flex h-8 items-center justify-center rounded-control border border-border bg-muted/35 text-xs text-muted-foreground transition-all outline-none',
               'hover:bg-muted/70 hover:text-foreground',
@@ -456,30 +457,31 @@ function DensityConfig() {
 
 function ContentWidthConfig() {
   const { defaultContentWidth, contentWidth, setContentWidth } = useLayout()
+  const t = useT()
   const options: { value: ContentWidth; label: string }[] = [
-    { value: 'full', label: 'Full Width' },
-    { value: 'centered', label: 'Centered' },
+    { value: 'full', label: t.config.contentWidthFull },
+    { value: 'centered', label: t.config.contentWidthCentered },
   ]
 
   return (
     <div className='max-md:hidden'>
       <SectionTitle
-        title='Content Width'
+        title={t.config.contentWidth}
         showReset={contentWidth !== defaultContentWidth}
         onReset={() => setContentWidth(defaultContentWidth)}
-        resetAriaLabel='Reset content width to default'
+        resetAriaLabel={t.config.resetContentWidth}
       />
       <Radio
         value={contentWidth}
         onValueChange={(v) => setContentWidth(v as ContentWidth)}
         className='grid grid-cols-2 gap-2'
-        aria-label='Select content width'
+        aria-label={t.config.selectContentWidth}
       >
         {options.map((item) => (
           <Item
             key={item.value}
             value={item.value}
-            aria-label={`Content width ${item.label}`}
+            aria-label={t.config.contentWidthAria(item.label)}
             className={cn(
               'flex h-9 items-center justify-center rounded-control border border-border bg-muted/35 text-xs text-muted-foreground transition-all outline-none',
               'hover:bg-muted/70 hover:text-foreground',
@@ -496,35 +498,36 @@ function ContentWidthConfig() {
 
 function ThemeConfig() {
   const { defaultTheme, theme, setTheme } = useTheme()
+  const t = useT()
   return (
     <div>
       <SectionTitle
-        title='Theme'
+        title={t.config.theme}
         showReset={theme !== defaultTheme}
         onReset={() => setTheme(defaultTheme)}
-        resetAriaLabel='Reset theme preference to default'
+        resetAriaLabel={t.config.resetTheme}
       />
       <Radio
         value={theme}
         onValueChange={setTheme}
         className='grid w-full max-w-md grid-cols-3 gap-4'
-        aria-label='Select theme preference'
+        aria-label={t.config.selectTheme}
         aria-describedby='theme-description'
       >
         {[
           {
             value: 'system',
-            label: 'System',
+            label: t.themeSwitch.system,
             icon: IconThemeSystem,
           },
           {
             value: 'light',
-            label: 'Light',
+            label: t.themeSwitch.light,
             icon: IconThemeLight,
           },
           {
             value: 'dark',
-            label: 'Dark',
+            label: t.themeSwitch.dark,
             icon: IconThemeDark,
           },
         ].map((item) => (
@@ -532,7 +535,7 @@ function ThemeConfig() {
         ))}
       </Radio>
       <div id='theme-description' className='sr-only'>
-        Choose between system preference, light mode, or dark mode
+        {t.config.themeDesc}
       </div>
     </div>
   )
@@ -540,35 +543,36 @@ function ThemeConfig() {
 
 function SidebarConfig() {
   const { defaultVariant, variant, setVariant } = useLayout()
+  const t = useT()
   return (
     <div className='max-md:hidden'>
       <SectionTitle
-        title='Sidebar'
+        title={t.config.sidebar}
         showReset={defaultVariant !== variant}
         onReset={() => setVariant(defaultVariant)}
-        resetAriaLabel='Reset sidebar style to default'
+        resetAriaLabel={t.config.resetSidebar}
       />
       <Radio
         value={variant}
         onValueChange={setVariant}
         className='grid w-full max-w-md grid-cols-3 gap-4'
-        aria-label='Select sidebar style'
+        aria-label={t.config.selectSidebar}
         aria-describedby='sidebar-description'
       >
         {[
           {
             value: 'inset',
-            label: 'Inset',
+            label: t.config.sidebarInset,
             icon: IconSidebarInset,
           },
           {
             value: 'floating',
-            label: 'Floating',
+            label: t.config.sidebarFloating,
             icon: IconSidebarFloating,
           },
           {
             value: 'sidebar',
-            label: 'Sidebar',
+            label: t.config.sidebarStandard,
             icon: IconSidebarSidebar,
           },
         ].map((item) => (
@@ -576,7 +580,7 @@ function SidebarConfig() {
         ))}
       </Radio>
       <div id='sidebar-description' className='sr-only'>
-        Choose between inset, floating, or standard sidebar layout
+        {t.config.sidebarDesc}
       </div>
     </div>
   )
@@ -585,19 +589,20 @@ function SidebarConfig() {
 function LayoutConfig() {
   const { open, setOpen } = useSidebar()
   const { defaultCollapsible, collapsible, setCollapsible } = useLayout()
+  const t = useT()
 
   const radioState = open ? 'default' : collapsible
 
   return (
     <div className='max-md:hidden'>
       <SectionTitle
-        title='Layout'
+        title={t.config.layout}
         showReset={radioState !== 'default'}
         onReset={() => {
           setOpen(true)
           setCollapsible(defaultCollapsible)
         }}
-        resetAriaLabel='Reset layout options to default'
+        resetAriaLabel={t.config.resetLayout}
       />
       <Radio
         value={radioState}
@@ -610,23 +615,23 @@ function LayoutConfig() {
           setCollapsible(v as Collapsible)
         }}
         className='grid w-full max-w-md grid-cols-3 gap-4'
-        aria-label='Select layout style'
+        aria-label={t.config.selectLayout}
         aria-describedby='layout-description'
       >
         {[
           {
             value: 'default',
-            label: 'Default',
+            label: t.config.layoutDefault,
             icon: IconLayoutDefault,
           },
           {
             value: 'icon',
-            label: 'Compact',
+            label: t.config.layoutCompact,
             icon: IconLayoutCompact,
           },
           {
             value: 'offcanvas',
-            label: 'Full layout',
+            label: t.config.layoutFull,
             icon: IconLayoutFull,
           },
         ].map((item) => (
@@ -634,7 +639,7 @@ function LayoutConfig() {
         ))}
       </Radio>
       <div id='layout-description' className='sr-only'>
-        Choose between default expanded, compact icon-only, or full layout mode
+        {t.config.layoutDesc}
       </div>
     </div>
   )
@@ -642,32 +647,33 @@ function LayoutConfig() {
 
 function DirConfig() {
   const { defaultDir, dir, setDir } = useDirection()
+  const t = useT()
   return (
     <div>
       <SectionTitle
-        title='Direction'
+        title={t.config.direction}
         showReset={defaultDir !== dir}
         onReset={() => setDir(defaultDir)}
-        resetAriaLabel='Reset text direction to default'
+        resetAriaLabel={t.config.resetDirection}
       />
       <Radio
         value={dir}
         onValueChange={setDir}
         className='grid w-full max-w-md grid-cols-3 gap-4'
-        aria-label='Select site direction'
+        aria-label={t.config.selectDirection}
         aria-describedby='direction-description'
       >
         {[
           {
             value: 'ltr',
-            label: 'Left to Right',
+            label: t.config.directionLtr,
             icon: (props: SVGProps<SVGSVGElement>) => (
               <IconDir dir='ltr' {...props} />
             ),
           },
           {
             value: 'rtl',
-            label: 'Right to Left',
+            label: t.config.directionRtl,
             icon: (props: SVGProps<SVGSVGElement>) => (
               <IconDir dir='rtl' {...props} />
             ),
@@ -677,7 +683,7 @@ function DirConfig() {
         ))}
       </Radio>
       <div id='direction-description' className='sr-only'>
-        Choose between left-to-right or right-to-left site direction
+        {t.config.directionDesc}
       </div>
     </div>
   )
