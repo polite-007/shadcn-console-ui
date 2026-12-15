@@ -15,7 +15,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         >
           <Logo className='size-6' />
           <span className='text-base font-semibold tracking-tight'>
-            Shadcn Admin
+            Shadcn Console
           </span>
         </Link>
       </header>

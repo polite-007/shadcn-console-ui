@@ -15,7 +15,7 @@ export function SignIn2() {
         >
           <Logo className='size-6' />
           <span className='text-base font-semibold tracking-tight'>
-            Shadcn Admin
+            Shadcn Console
           </span>
         </Link>
         <div className='mx-auto flex w-full max-w-[390px] flex-col justify-center gap-6'>
