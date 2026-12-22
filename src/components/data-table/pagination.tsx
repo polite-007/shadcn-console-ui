@@ -36,7 +36,7 @@ export function DataTablePagination<TData>({
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center justify-end gap-x-5 gap-y-3 border-t border-border px-4 py-3.5 sm:px-5',
+        'flex flex-wrap items-center justify-end gap-x-4 gap-y-2.5 border-t border-border px-4 py-3 sm:px-5',
         className
       )}
     >
@@ -44,16 +44,16 @@ export function DataTablePagination<TData>({
         {t.common.pageOf(currentPage, totalPages)}
       </span>
 
-      <div className='flex items-center gap-5'>
-        <p className='text-sm text-muted-foreground'>
+      <div className='flex items-center gap-4'>
+        <p className='text-xs text-muted-foreground'>
           {t.common.total}
-          <span className='ms-2 font-semibold text-foreground tabular-nums'>
+          <span className='ms-1.5 text-xs font-semibold text-foreground tabular-nums'>
             {totalRows.toLocaleString()}
           </span>
         </p>
 
-        <div className='flex items-center gap-2.5'>
-          <span className='text-sm text-muted-foreground'>
+        <div className='flex items-center gap-2'>
+          <span className='text-xs text-muted-foreground'>
             {t.common.rowsPerPage}
           </span>
           <Select
@@ -63,8 +63,8 @@ export function DataTablePagination<TData>({
             }}
           >
             <SelectTrigger
-              className='h-9 w-24 gap-3 px-3.5 font-semibold tabular-nums'
-              icon={<ChevronsUpDown className='size-4 opacity-60' />}
+              className='h-8 w-20 gap-2 px-3 text-xs font-semibold tabular-nums'
+              icon={<ChevronsUpDown className='size-3.5 opacity-60' />}
             >
               <SelectValue placeholder={pageSize} />
             </SelectTrigger>
@@ -79,28 +79,28 @@ export function DataTablePagination<TData>({
         </div>
       </div>
 
-      <div className='flex items-center gap-2.5 sm:ms-4'>
+      <div className='flex items-center gap-2 sm:ms-3'>
         <PaginationButton
           className='@max-md/content:hidden'
           onClick={() => table.setPageIndex(0)}
           disabled={!table.getCanPreviousPage()}
           srLabel={t.table.goToFirst}
         >
-          <DoubleArrowLeftIcon className='size-4' />
+          <DoubleArrowLeftIcon className='size-3.5' />
         </PaginationButton>
         <PaginationButton
           onClick={() => table.previousPage()}
           disabled={!table.getCanPreviousPage()}
           srLabel={t.table.goToPrevious}
         >
-          <ChevronLeftIcon className='size-4' />
+          <ChevronLeftIcon className='size-3.5' />
         </PaginationButton>
 
         {pageNumbers.map((pageNumber, index) =>
           pageNumber === '...' ? (
             <span
               key={`${pageNumber}-${index}`}
-              className='flex size-9 items-center justify-center text-sm text-muted-foreground'
+              className='flex size-8 items-center justify-center text-xs text-muted-foreground'
             >
               ...
             </span>
@@ -109,7 +109,7 @@ export function DataTablePagination<TData>({
               key={`${pageNumber}-${index}`}
               variant={currentPage === pageNumber ? 'default' : 'outline'}
               className={cn(
-                'size-9 rounded-sm p-0 text-sm tabular-nums',
+                'size-8 rounded-sm p-0 text-xs tabular-nums',
                 currentPage === pageNumber
                   ? 'font-semibold shadow-sm'
                   : 'font-medium text-foreground'
@@ -129,7 +129,7 @@ export function DataTablePagination<TData>({
           disabled={!table.getCanNextPage()}
           srLabel={t.table.goToNext}
         >
-          <ChevronRightIcon className='size-4' />
+          <ChevronRightIcon className='size-3.5' />
         </PaginationButton>
         <PaginationButton
           className='@max-md/content:hidden'
@@ -137,7 +137,7 @@ export function DataTablePagination<TData>({
           disabled={!table.getCanNextPage()}
           srLabel={t.table.goToLast}
         >
-          <DoubleArrowRightIcon className='size-4' />
+          <DoubleArrowRightIcon className='size-3.5' />
         </PaginationButton>
       </div>
     </div>
@@ -153,7 +153,7 @@ function PaginationButton({
     <Button
       variant='outline'
       className={cn(
-        'size-9 rounded-sm p-0 text-muted-foreground',
+        'size-8 rounded-sm p-0 text-muted-foreground',
         'disabled:border-border/60 disabled:text-muted-foreground/40 disabled:opacity-100',
         className
       )}
