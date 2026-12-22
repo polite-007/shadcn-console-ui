@@ -20,7 +20,7 @@ export const en = {
     select: 'Select',
     pickDate: 'Pick a date',
     noResults: 'No results.',
-    total: 'Total',
+    total: 'Total:',
     rowsPerPage: 'Rows per page',
     pageOf: (current: number, total: number) => `Page ${current} of ${total}`,
     showPassword: 'Show password',

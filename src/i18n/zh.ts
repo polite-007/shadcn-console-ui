@@ -22,7 +22,7 @@ export const zh: Dictionary = {
     select: '请选择',
     pickDate: '选择日期',
     noResults: '暂无结果。',
-    total: '总计',
+    total: '总计：',
     rowsPerPage: '每页行数',
     pageOf: (current: number, total: number) =>
       `第 ${current} 页，共 ${total} 页`,
