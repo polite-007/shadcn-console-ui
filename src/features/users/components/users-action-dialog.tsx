@@ -10,6 +10,7 @@ import { useT } from '@/context/language-provider'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -327,6 +328,9 @@ export function UsersActionDialog({
           </Form>
         </div>
         <DialogFooter>
+          <DialogClose asChild>
+            <Button variant='outline'>{t.common.cancel}</Button>
+          </DialogClose>
           <Button type='submit' form='user-form'>
             {t.users.saveChanges}
           </Button>

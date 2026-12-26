@@ -127,7 +127,7 @@ export function Overview() {
             />
             <Bar
               dataKey='total'
-              fill='var(--chart-2)'
+              fill='var(--chart-1)'
               radius={[6, 6, 0, 0]}
               maxBarSize={36}
             />
@@ -147,12 +147,12 @@ export function Overview() {
               >
                 <stop
                   offset='0%'
-                  stopColor='var(--chart-2)'
+                  stopColor='var(--chart-1)'
                   stopOpacity={0.35}
                 />
                 <stop
                   offset='100%'
-                  stopColor='var(--chart-2)'
+                  stopColor='var(--chart-1)'
                   stopOpacity={0}
                 />
               </linearGradient>
@@ -188,7 +188,7 @@ export function Overview() {
             <Area
               type='monotone'
               dataKey='total'
-              stroke='var(--chart-2)'
+              stroke='var(--chart-1)'
               strokeWidth={2}
               fill='url(#overview-area-fill)'
             />

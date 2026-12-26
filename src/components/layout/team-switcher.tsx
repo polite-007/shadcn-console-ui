@@ -39,14 +39,14 @@ export function TeamSwitcher({ teams }: TeamSwitcherProps) {
               size='lg'
               className='rounded-lg px-2 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
             >
-              <div className='flex aspect-square size-8 items-center justify-center rounded-full bg-sidebar-primary text-sidebar-primary-foreground'>
+              <div className='flex aspect-square size-7 items-center justify-center rounded-full bg-sidebar-primary text-sidebar-primary-foreground'>
                 <activeTeam.logo className='size-4' />
               </div>
-              <div className='grid flex-1 text-start text-sm leading-tight'>
+              <div className='grid flex-1 text-start text-xs leading-tight'>
                 <span className='truncate font-semibold'>
                   {activeTeam.name}
                 </span>
-                <span className='truncate font-mono text-[11px] text-muted-foreground'>
+                <span className='truncate font-mono text-[10px] text-muted-foreground'>
                   {activeTeam.plan}
                 </span>
               </div>

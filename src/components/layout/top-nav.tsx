@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 
 type TopNavProps = React.HTMLAttributes<HTMLElement> & {
+  centered?: boolean
   links: {
     title: string
     href: string
@@ -18,7 +19,7 @@ type TopNavProps = React.HTMLAttributes<HTMLElement> & {
   }[]
 }
 
-export function TopNav({ className, links, ...props }: TopNavProps) {
+export function TopNav({ className, links, centered, ...props }: TopNavProps) {
   return (
     <>
       <DropdownMenu modal={false}>
@@ -51,7 +52,11 @@ export function TopNav({ className, links, ...props }: TopNavProps) {
       </DropdownMenu>
 
       <nav
-        className={cn('hidden items-center gap-1 lg:flex', className)}
+        className={cn(
+          'hidden items-center gap-1 lg:flex',
+          centered && 'absolute left-1/2 -translate-x-1/2',
+          className
+        )}
         {...props}
       >
         {links.map(({ title, href, isActive, disabled }) => (

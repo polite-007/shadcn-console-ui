@@ -138,7 +138,7 @@ export function TasksTable({ data }: DataTableProps) {
           },
         ]}
       />
-      <div className='flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card'>
+      <div className='flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-card'>
         <div className='min-h-0 flex-1 overflow-auto [&_[data-slot=table-container]]:overflow-visible [&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10 [&_thead]:bg-card'>
           <Table className='min-w-xl'>
             <TableHeader>
@@ -202,8 +202,8 @@ export function TasksTable({ data }: DataTableProps) {
             </TableBody>
           </Table>
         </div>
-        <DataTablePagination table={table} className='mt-auto' />
       </div>
+      <DataTablePagination table={table} className='border-t-0 py-1' />
       <DataTableBulkActions table={table} />
     </div>
   )

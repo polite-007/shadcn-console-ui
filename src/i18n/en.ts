@@ -29,6 +29,10 @@ export const en = {
     warning: 'Warning!',
     warningDesc: 'Please be careful, this operation can not be rolled back.',
   },
+  notifications: {
+    title: 'Notifications',
+    empty: 'No notifications yet.',
+  },
   nav: {
     general: 'General',
     pages: 'Pages',
@@ -273,6 +277,8 @@ export const en = {
     area: 'Area',
     revenue: 'Revenue',
     chartView: 'Chart view',
+    clicks: 'Clicks',
+    visitors: 'Visitors',
     totalClicks: 'Total Clicks',
     uniqueVisitors: 'Unique Visitors',
     bounceRate: 'Bounce Rate',

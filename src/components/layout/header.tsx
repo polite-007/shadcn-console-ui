@@ -26,7 +26,7 @@ export function Header({ className, fixed, children, ...props }: HeaderProps) {
   return (
     <header
       className={cn(
-        'z-40 h-14',
+        'z-40 h-12',
         fixed && 'header-fixed peer/header sticky top-0 w-[inherit]',
         className
       )}
@@ -34,7 +34,7 @@ export function Header({ className, fixed, children, ...props }: HeaderProps) {
     >
       <div
         className={cn(
-          'relative flex h-full items-center gap-2.5 px-4 transition-colors sm:gap-3 sm:px-6',
+          'relative flex h-full items-center gap-2.5 px-4 transition-colors sm:gap-3',
           offset > 10 &&
             fixed &&
             'border-b border-border/60 after:absolute after:inset-0 after:-z-10 after:bg-background/80 after:backdrop-blur-md'
@@ -45,6 +45,9 @@ export function Header({ className, fixed, children, ...props }: HeaderProps) {
           className='size-8 rounded-full text-muted-foreground hover:text-foreground max-md:scale-110'
         />
         <Separator orientation='vertical' className='h-4 bg-border/70' />
+        <span className='hidden rounded-full border border-border/70 px-2 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-flex'>
+          v2.2.1
+        </span>
         {children}
       </div>
     </header>

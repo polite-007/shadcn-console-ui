@@ -19,14 +19,10 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { ConfigDrawer } from '@/components/config-drawer'
-import { LanguageSwitch } from '@/components/language-switch'
 import { Header } from '@/components/layout/header'
+import { HeaderActions } from '@/components/layout/header-actions'
 import { Main } from '@/components/layout/main'
 import { TopNav } from '@/components/layout/top-nav'
-import { ProfileDropdown } from '@/components/profile-dropdown'
-import { Search } from '@/components/search'
-import { ThemeSwitch } from '@/components/theme-switch'
 import { Analytics } from './components/analytics'
 import { Overview } from './components/overview'
 import { RecentSales } from './components/recent-sales'
@@ -39,7 +35,7 @@ const sparklineMetrics = [
     captionKey: 'revenueCaption',
     icon: DollarSign,
     iconBg: 'bg-sky-500/15 text-sky-500 dark:text-sky-400',
-    stroke: '#5c9eff',
+    stroke: 'var(--chart-1)',
     data: [12, 16, 14, 21, 19, 34, 28, 31],
   },
   {
@@ -49,7 +45,7 @@ const sparklineMetrics = [
     captionKey: 'subsCaption',
     icon: Users,
     iconBg: 'bg-emerald-500/15 text-emerald-500 dark:text-emerald-400',
-    stroke: '#4cc98f',
+    stroke: 'var(--chart-2)',
     data: [9, 12, 11, 14, 28, 23, 19, 24],
   },
   {
@@ -59,7 +55,7 @@ const sparklineMetrics = [
     captionKey: 'salesCaption',
     icon: CreditCard,
     iconBg: 'bg-violet-500/15 text-violet-500 dark:text-violet-400',
-    stroke: '#8e8cf7',
+    stroke: 'var(--chart-3)',
     data: [22, 15, 16, 17, 26, 30, 21, 29],
   },
 ] as const
@@ -96,18 +92,14 @@ export function Dashboard() {
     <>
       {/* ===== Top Heading ===== */}
       <Header fixed>
-        <TopNav links={topNav} className='me-auto' />
-        <Search />
-        <ThemeSwitch />
-        <LanguageSwitch />
-        <ConfigDrawer />
-        <ProfileDropdown />
+        <TopNav links={topNav} centered />
+        <HeaderActions />
       </Header>
 
       {/* ===== Main ===== */}
       <Main className='space-y-5'>
         <div className='flex flex-wrap items-center justify-between gap-3'>
-          <h1 className='text-xl font-bold tracking-tight sm:text-2xl'>
+          <h1 className='text-lg font-bold tracking-tight'>
             {t.dashboard.title}
           </h1>
           <div className='flex items-center space-x-2'>
@@ -138,9 +130,9 @@ export function Dashboard() {
           </div>
           <TabsContent value='overview' className='space-y-5'>
             {/* Unified Usage & Revenue Summary Panel */}
-            <section className='overflow-hidden rounded-xl border border-border bg-card'>
+            <section className='overflow-hidden rounded-2xl border border-border bg-card shadow-xs dark:shadow-none'>
               <div className='grid grid-cols-1 lg:grid-cols-12'>
-                <div className='p-5 sm:p-6 lg:col-span-8'>
+                <div className='p-5 sm:p-6 lg:col-span-9'>
                   <div className='mb-5'>
                     <h2 className='text-base font-semibold tracking-tight'>
                       {t.dashboard.usageTitle}
@@ -156,7 +148,7 @@ export function Dashboard() {
                       return (
                         <div
                           key={metric.id}
-                          className='flex flex-col justify-between rounded-lg border border-border/70 bg-background/55 p-4'
+                          className='flex flex-col justify-between rounded-xl border border-border/70 bg-background/55 p-4'
                         >
                           <div>
                             <div className='flex items-center gap-2'>
@@ -225,7 +217,10 @@ export function Dashboard() {
                 </div>
 
                 {/* Right Spotlight Column */}
-                <div className='flex flex-col justify-between border-t border-border/70 p-5 sm:p-6 lg:col-span-4 lg:border-s lg:border-t-0'>
+                <div
+                  className='flex flex-col justify-between border-t border-border/70 p-5 sm:p-6 lg:col-span-3 lg:border-s lg:border-t-0'
+                  style={{ backgroundImage: 'var(--spotlight-gradient)' }}
+                >
                   <div>
                     <div className='flex items-center justify-between'>
                       <span className='text-xs font-medium text-muted-foreground'>

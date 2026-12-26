@@ -45,7 +45,7 @@ export function Analytics() {
   return (
     <div className='space-y-5'>
       {/* Divided Metric Strip Card inspired by New API Analytics */}
-      <section className='overflow-hidden rounded-xl border border-border bg-card'>
+      <section className='overflow-hidden rounded-2xl border border-border bg-card shadow-xs dark:shadow-none'>
         <div className='grid grid-cols-1 divide-y divide-border/70 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x'>
           {analyticsMetrics.map((metric) => {
             const Icon = metric.icon
@@ -88,6 +88,16 @@ export function Analytics() {
           </div>
         </CardHeader>
         <CardContent className='px-6'>
+          <div className='mb-4 flex items-center justify-end gap-4'>
+            <span className='inline-flex items-center gap-1.5 text-xs text-muted-foreground'>
+              <span className='size-2 rounded-full bg-[var(--chart-1)]' />
+              {t.dashboard.clicks}
+            </span>
+            <span className='inline-flex items-center gap-1.5 text-xs text-muted-foreground'>
+              <span className='size-2 rounded-full bg-[var(--chart-2)]' />
+              {t.dashboard.visitors}
+            </span>
+          </div>
           <AnalyticsChart />
         </CardContent>
       </Card>

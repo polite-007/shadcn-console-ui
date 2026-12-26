@@ -32,6 +32,10 @@ export const zh: Dictionary = {
     warning: '警告！',
     warningDesc: '请谨慎操作，此操作无法回滚。',
   },
+  notifications: {
+    title: '通知',
+    empty: '暂无通知。',
+  },
   nav: {
     general: '常规',
     pages: '页面',
@@ -268,6 +272,8 @@ export const zh: Dictionary = {
     area: '面积图',
     revenue: '收入',
     chartView: '图表视图',
+    clicks: '点击量',
+    visitors: '访客',
     totalClicks: '总点击量',
     uniqueVisitors: '独立访客',
     bounceRate: '跳出率',

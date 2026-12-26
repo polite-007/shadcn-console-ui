@@ -32,7 +32,7 @@ export function DataTableToolbar<TData>({
     table.getState().columnFilters.length > 0 || table.getState().globalFilter
 
   return (
-    <div className='flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-border bg-card/85 p-3'>
+    <div className='flex flex-wrap items-center justify-between gap-2.5'>
       <div className='flex flex-1 flex-wrap items-center gap-2'>
         {searchKey ? (
           <Input

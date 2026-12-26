@@ -18,13 +18,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { ConfigDrawer } from '@/components/config-drawer'
-import { LanguageSwitch } from '@/components/language-switch'
 import { Header } from '@/components/layout/header'
+import { HeaderActions } from '@/components/layout/header-actions'
 import { Main } from '@/components/layout/main'
-import { ProfileDropdown } from '@/components/profile-dropdown'
-import { Search } from '@/components/search'
-import { ThemeSwitch } from '@/components/theme-switch'
 import { apps } from './data/apps'
 
 const route = getRouteApi('/_authenticated/apps/')
@@ -94,22 +90,16 @@ export function Apps() {
     <>
       {/* ===== Top Heading ===== */}
       <Header fixed>
-        <Search className='me-auto' />
-        <ThemeSwitch />
-        <LanguageSwitch />
-        <ConfigDrawer />
-        <ProfileDropdown />
+        <HeaderActions />
       </Header>
 
       {/* ===== Content ===== */}
       <Main fixed>
         <div>
-          <h1 className='text-xl font-bold tracking-tight sm:text-2xl'>
-            {t.apps.title}
-          </h1>
+          <h1 className='text-lg font-bold tracking-tight'>{t.apps.title}</h1>
           <p className='text-sm text-muted-foreground'>{t.apps.desc}</p>
         </div>
-        <div className='my-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-border bg-card/85 p-3'>
+        <div className='my-4 flex flex-wrap items-center justify-between gap-2.5'>
           <div className='flex flex-1 flex-wrap items-center gap-2'>
             <Input
               placeholder={t.apps.filter}
@@ -200,7 +190,7 @@ export function Apps() {
             <li
               key={app.name}
               className={cn(
-                'rounded-xl border border-border bg-card transition-colors hover:border-foreground/20',
+                'rounded-lg border border-border bg-card transition-colors hover:border-foreground/20',
                 viewMode === 'grid'
                   ? 'p-5'
                   : 'flex items-center justify-between gap-4 px-5 py-3.5'

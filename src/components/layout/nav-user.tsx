@@ -58,7 +58,7 @@ export function NavUser({ user }: NavUserProps) {
                 </Avatar>
                 <div className='grid flex-1 text-start text-sm leading-tight'>
                   <span className='truncate font-semibold'>{user.name}</span>
-                  <span className='truncate text-xs text-muted-foreground'>
+                  <span className='truncate text-[11px] text-muted-foreground'>
                     {user.email}
                   </span>
                 </div>
